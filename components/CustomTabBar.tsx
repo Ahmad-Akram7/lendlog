@@ -88,10 +88,6 @@ export function CustomTabBar({ state, navigation }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 8,
