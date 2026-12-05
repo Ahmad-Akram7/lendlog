@@ -24,11 +24,16 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Diagnose CustomTabBar formatting
+        run: |
+          npx prettier components/CustomTabBar.tsx > /tmp/CustomTabBar.formatted.tsx
+          diff -u components/CustomTabBar.tsx /tmp/CustomTabBar.formatted.tsx || true
 
       - name: Run ESLint and Prettier
         run: npm run lint
@@ -50,7 +55,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Set up JDK 21
