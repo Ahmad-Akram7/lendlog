@@ -68,7 +68,10 @@ export function CustomTabBar({ state, navigation }: Props) {
       style={[
         styles.container,
         {
-          paddingBottom: Math.max(insets.bottom, Platform.OS === 'web' ? 10 : 8),
+          paddingBottom: Math.max(
+            insets.bottom,
+            Platform.OS === 'web' ? 10 : 8,
+          ),
         },
       ]}
     >
