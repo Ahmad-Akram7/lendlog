@@ -125,7 +125,10 @@ export function AddRecordModal({
       return;
     }
     if (splitEqually && selectedPeople.length < 2) {
-      Alert.alert('Select people', 'Choose at least two people to split this amount.');
+      Alert.alert(
+        'Select people',
+        'Choose at least two people to split this amount.',
+      );
       return;
     }
     const amt = parseFloat(amount);
@@ -338,7 +341,11 @@ export function AddRecordModal({
                 }}
                 activeOpacity={0.8}
               >
-                <Feather name="users" size={17} color={splitEqually ? c.primary : c.text2} />
+                <Feather
+                  name="users"
+                  size={17}
+                  color={splitEqually ? c.primary : c.text2}
+                />
                 <Text
                   style={[
                     styles.splitToggleText,
@@ -348,7 +355,9 @@ export function AddRecordModal({
                     },
                   ]}
                 >
-                  {splitEqually ? 'Split equally between people' : 'Split this amount between people'}
+                  {splitEqually
+                    ? 'Split equally between people'
+                    : 'Split this amount between people'}
                 </Text>
                 <Feather
                   name={splitEqually ? 'check-circle' : 'chevron-right'}
@@ -377,12 +386,16 @@ export function AddRecordModal({
                         style={[
                           styles.splitPersonChip,
                           {
-                            backgroundColor: selected ? c.primary + '20' : c.card,
+                            backgroundColor: selected
+                              ? c.primary + '20'
+                              : c.card,
                             borderColor: selected ? c.primary : c.border,
                           },
                         ]}
                         onPress={() => {
-                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                          Haptics.impactAsync(
+                            Haptics.ImpactFeedbackStyle.Light,
+                          );
                           setSelectedPeople((current) =>
                             selected
                               ? current.filter((item) => item !== person.name)
@@ -401,7 +414,9 @@ export function AddRecordModal({
                             styles.chipText,
                             {
                               color: selected ? c.primary : c.text2,
-                              fontFamily: selected ? 'Inter_600SemiBold' : 'Inter_500Medium',
+                              fontFamily: selected
+                                ? 'Inter_600SemiBold'
+                                : 'Inter_500Medium',
                             },
                           ]}
                         >
@@ -420,8 +435,11 @@ export function AddRecordModal({
                   {selectedPeople.length < 2
                     ? 'Select at least two people. The total will be divided evenly.'
                     : `${selectedPeople.length} people selected · ${currency}${(
-                        Math.floor(Math.round((parseFloat(amount) || 0) * 100) / selectedPeople.length) / 100
-                      ).toFixed(2)} each, with any leftover cents assigned fairly.`}
+                        Math.floor(
+                          Math.round((parseFloat(amount) || 0) * 100) /
+                            selectedPeople.length,
+                        ) / 100
+                      ).toFixed(2)} each.`}
                 </Text>
               </>
             ) : (
