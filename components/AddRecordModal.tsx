@@ -46,6 +46,7 @@ export function AddRecordModal({
   const insets = useSafeAreaInsets();
   const {
     createRecord,
+    createRecords,
     updateRecord,
     addPayment,
     deletePayment,
@@ -62,6 +63,8 @@ export function AddRecordModal({
   const [note, setNote] = useState('');
   const [date, setDate] = useState('');
   const [dueDate, setDueDate] = useState('');
+  const [splitEqually, setSplitEqually] = useState(false);
+  const [selectedPeople, setSelectedPeople] = useState<string[]>([]);
 
   const [showPaymentForm, setShowPaymentForm] = useState(false);
   const [payAmount, setPayAmount] = useState('');
@@ -96,6 +99,8 @@ export function AddRecordModal({
         setDate('');
         setDueDate('');
       }
+      setSplitEqually(false);
+      setSelectedPeople([]);
       const shouldOpenPay = !!(
         openPayment &&
         editRecord &&
@@ -115,12 +120,19 @@ export function AddRecordModal({
   }, [visible, editRecord, initialType, openPayment]);
 
   const handleSave = async () => {
-    if (!name.trim()) {
+    if (!splitEqually && !name.trim()) {
       Alert.alert('Name required', "Please enter the person's name.");
       return;
     }
+    if (splitEqually && selectedPeople.length < 2) {
+      Alert.alert(
+        'Select people',
+        'Choose at least two people to split this amount.',
+      );
+      return;
+    }
     const amt = parseFloat(amount);
-    if (!amount || isNaN(amt) || amt <= 0) {
+    if (!amount || !Number.isFinite(amt) || amt <= 0) {
       Alert.alert('Valid amount required', 'Please enter a positive amount.');
       return;
     }
@@ -155,6 +167,20 @@ export function AddRecordModal({
         date: date || todayStr(),
         due_date: dueDate,
       });
+    } else if (splitEqually) {
+      const totalCents = Math.round(amt * 100);
+      const baseCents = Math.floor(totalCents / selectedPeople.length);
+      const extraCents = totalCents % selectedPeople.length;
+      await createRecords(
+        selectedPeople.map((personName, index) => ({
+          name: personName,
+          amount: (baseCents + (index < extraCents ? 1 : 0)) / 100,
+          type,
+          note,
+          date,
+          dueDate,
+        })),
+      );
     } else {
       await createRecord(name.trim(), amt, type, note, date, dueDate);
     }
@@ -298,74 +324,195 @@ export function AddRecordModal({
               </Pressable>
             </View>
 
-            <Text
-              style={[
-                styles.label,
-                { color: c.text2, fontFamily: 'Inter_600SemiBold' },
-              ]}
-            >
-              PERSON NAME
-            </Text>
-            <TextInput
-              placeholder="Who did you lend/borrow from?"
-              placeholderTextColor={c.text3}
-              value={name}
-              onChangeText={setName}
-              style={[
-                styles.input,
-                {
-                  backgroundColor: c.card2,
-                  borderColor: c.border,
-                  color: c.text,
-                  fontFamily: 'Inter_400Regular',
-                },
-              ]}
-            />
-            {/* Quick Contact Chips */}
-            {people.length > 0 && (
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.chipRow}
+            {!isEdit && people.length > 1 && (
+              <TouchableOpacity
+                style={[
+                  styles.splitToggle,
+                  {
+                    backgroundColor: splitEqually ? c.primary + '18' : c.card,
+                    borderColor: splitEqually ? c.primary : c.border,
+                  },
+                ]}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  setSplitEqually((current) => !current);
+                  setSelectedPeople([]);
+                  setName('');
+                }}
+                activeOpacity={0.8}
               >
-                {people.slice(0, 6).map((p) => (
-                  <TouchableOpacity
-                    key={p.name}
-                    style={[
-                      styles.chip,
-                      {
-                        backgroundColor:
-                          name.toLowerCase() === p.name.toLowerCase()
-                            ? c.primary + '30'
-                            : c.card,
-                        borderColor:
-                          name.toLowerCase() === p.name.toLowerCase()
-                            ? c.primary
-                            : c.border,
-                      },
-                    ]}
-                    onPress={() => {
-                      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                      setName(p.name);
-                    }}
+                <Feather
+                  name="users"
+                  size={17}
+                  color={splitEqually ? c.primary : c.text2}
+                />
+                <Text
+                  style={[
+                    styles.splitToggleText,
+                    {
+                      color: splitEqually ? c.primary : c.text,
+                      fontFamily: 'Inter_600SemiBold',
+                    },
+                  ]}
+                >
+                  {splitEqually
+                    ? 'Split equally between people'
+                    : 'Split this amount between people'}
+                </Text>
+                <Feather
+                  name={splitEqually ? 'check-circle' : 'chevron-right'}
+                  size={18}
+                  color={splitEqually ? c.primary : c.text3}
+                />
+              </TouchableOpacity>
+            )}
+
+            {splitEqually ? (
+              <>
+                <Text
+                  style={[
+                    styles.label,
+                    { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                  ]}
+                >
+                  SELECT PEOPLE
+                </Text>
+                <View style={styles.splitPeopleList}>
+                  {people.map((person) => {
+                    const selected = selectedPeople.includes(person.name);
+                    return (
+                      <TouchableOpacity
+                        key={person.name}
+                        style={[
+                          styles.splitPersonChip,
+                          {
+                            backgroundColor: selected
+                              ? c.primary + '20'
+                              : c.card,
+                            borderColor: selected ? c.primary : c.border,
+                          },
+                        ]}
+                        onPress={() => {
+                          Haptics.impactAsync(
+                            Haptics.ImpactFeedbackStyle.Light,
+                          );
+                          setSelectedPeople((current) =>
+                            selected
+                              ? current.filter((item) => item !== person.name)
+                              : [...current, person.name],
+                          );
+                        }}
+                        activeOpacity={0.75}
+                      >
+                        <Feather
+                          name={selected ? 'check-circle' : 'circle'}
+                          size={16}
+                          color={selected ? c.primary : c.text3}
+                        />
+                        <Text
+                          style={[
+                            styles.chipText,
+                            {
+                              color: selected ? c.primary : c.text2,
+                              fontFamily: selected
+                                ? 'Inter_600SemiBold'
+                                : 'Inter_500Medium',
+                            },
+                          ]}
+                        >
+                          {person.name}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+                <Text
+                  style={[
+                    styles.splitHint,
+                    { color: c.text3, fontFamily: 'Inter_400Regular' },
+                  ]}
+                >
+                  {selectedPeople.length < 2
+                    ? 'Select at least two people. The total will be divided evenly.'
+                    : `${selectedPeople.length} people selected · ${currency}${(
+                        Math.floor(
+                          Math.round((parseFloat(amount) || 0) * 100) /
+                            selectedPeople.length,
+                        ) / 100
+                      ).toFixed(2)} each.`}
+                </Text>
+              </>
+            ) : (
+              <>
+                <Text
+                  style={[
+                    styles.label,
+                    { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                  ]}
+                >
+                  PERSON NAME
+                </Text>
+                <TextInput
+                  placeholder="Who did you lend/borrow from?"
+                  placeholderTextColor={c.text3}
+                  value={name}
+                  onChangeText={setName}
+                  style={[
+                    styles.input,
+                    {
+                      backgroundColor: c.card2,
+                      borderColor: c.border,
+                      color: c.text,
+                      fontFamily: 'Inter_400Regular',
+                    },
+                  ]}
+                />
+                {people.length > 0 && (
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.chipRow}
                   >
-                    <Text
-                      style={[
-                        styles.chipText,
-                        {
-                          color:
-                            name.toLowerCase() === p.name.toLowerCase()
-                              ? c.primary
-                              : c.text2,
-                          fontFamily: 'Inter_500Medium',
-                        },
-                      ]}
-                    >
-                      {p.name}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </ScrollView>
+                    {people.slice(0, 6).map((person) => (
+                      <TouchableOpacity
+                        key={person.name}
+                        style={[
+                          styles.chip,
+                          {
+                            backgroundColor:
+                              name.toLowerCase() === person.name.toLowerCase()
+                                ? c.primary + '30'
+                                : c.card,
+                            borderColor:
+                              name.toLowerCase() === person.name.toLowerCase()
+                                ? c.primary
+                                : c.border,
+                          },
+                        ]}
+                        onPress={() => {
+                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                          setName(person.name);
+                        }}
+                      >
+                        <Text
+                          style={[
+                            styles.chipText,
+                            {
+                              color:
+                                name.toLowerCase() === person.name.toLowerCase()
+                                  ? c.primary
+                                  : c.text2,
+                              fontFamily: 'Inter_500Medium',
+                            },
+                          ]}
+                        >
+                          {person.name}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </ScrollView>
+                )}
+              </>
             )}
 
             <Text
@@ -922,6 +1069,31 @@ const styles = StyleSheet.create({
   },
   textarea: { height: 85, paddingTop: 14 },
   chipRow: { flexDirection: 'row', gap: 6, paddingVertical: 4 },
+  splitToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    marginTop: 8,
+  },
+  splitToggleText: { flex: 1, fontSize: 14 },
+  splitPeopleList: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  splitPersonChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  splitHint: { fontSize: 12, lineHeight: 18 },
   chip: {
     paddingHorizontal: 12,
     paddingVertical: 6,

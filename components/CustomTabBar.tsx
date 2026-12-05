@@ -34,8 +34,7 @@ export function CustomTabBar({ state, navigation }: Props) {
       style={[
         styles.container,
         {
-          backgroundColor: c.background,
-          borderTopColor: c.border,
+          backgroundColor: 'transparent',
           paddingBottom: Math.max(insets.bottom, Platform.OS === 'web' ? 8 : 6),
         },
       ]}
@@ -91,7 +90,6 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderTopWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: 8,
     paddingTop: 7,
   },
