@@ -284,7 +284,9 @@ export function AddRecordModal({
                   type === 'lent' && { backgroundColor: c.primary },
                 ]}
                 onPress={() => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  Haptics.impactAsync(
+                    Haptics.ImpactFeedbackStyle.Light,
+                  );
                   setType('lent');
                 }}
               >
@@ -329,7 +331,9 @@ export function AddRecordModal({
                 style={[
                   styles.splitToggle,
                   {
-                    backgroundColor: splitEqually ? c.primary + '18' : c.card,
+                    backgroundColor: splitEqually
+                      ? c.primary + '18'
+                      : c.card,
                     borderColor: splitEqually ? c.primary : c.border,
                   },
                 ]}
@@ -360,7 +364,9 @@ export function AddRecordModal({
                     : 'Split this amount between people'}
                 </Text>
                 <Feather
-                  name={splitEqually ? 'check-circle' : 'chevron-right'}
+                  name={
+                    splitEqually ? 'check-circle' : 'chevron-right'
+                  }
                   size={18}
                   color={splitEqually ? c.primary : c.text3}
                 />
@@ -389,7 +395,9 @@ export function AddRecordModal({
                             backgroundColor: selected
                               ? c.primary + '20'
                               : c.card,
-                            borderColor: selected ? c.primary : c.border,
+                            borderColor: selected
+                              ? c.primary
+                              : c.border,
                           },
                         ]}
                         onPress={() => {
@@ -436,7 +444,9 @@ export function AddRecordModal({
                     ? 'Select at least two people. The total will be divided evenly.'
                     : `${selectedPeople.length} people selected · ${currency}${(
                         Math.floor(
-                          Math.round((parseFloat(amount) || 0) * 100) /
+                          Math.round(
+                          (parseFloat(amount) || 0) * 100,
+                        ) /
                             selectedPeople.length,
                         ) / 100
                       ).toFixed(2)} each.`}
@@ -490,7 +500,9 @@ export function AddRecordModal({
                           },
                         ]}
                         onPress={() => {
-                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                          Haptics.impactAsync(
+                            Haptics.ImpactFeedbackStyle.Light,
+                          );
                           setName(person.name);
                         }}
                       >
