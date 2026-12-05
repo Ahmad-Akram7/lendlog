@@ -58,14 +58,16 @@ interface StorageContextType {
   records: Record[];
   settings: AppSettings;
   loading: boolean;
-  createRecords: (entries: {
-    name: string;
-    amount: number;
-    type: 'lent' | 'borrowed';
-    note: string;
-    date: string;
-    dueDate: string;
-  }[]) => Promise<void>;
+  createRecords: (
+    entries: {
+      name: string;
+      amount: number;
+      type: 'lent' | 'borrowed';
+      note: string;
+      date: string;
+      dueDate: string;
+    }[],
+  ) => Promise<void>;
   createRecord: (
     name: string,
     amount: number,
