@@ -399,7 +399,9 @@ export function AddRecordModal({
                           },
                         ]}
                         onPress={() => {
-                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                          Haptics.impactAsync(
+                            Haptics.ImpactFeedbackStyle.Light,
+                          );
                           setSelectedPeople((current) =>
                             selected
                               ? current.filter((item) => item !== person.name)
