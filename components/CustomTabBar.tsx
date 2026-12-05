@@ -78,7 +78,6 @@ export function CustomTabBar({ state, navigation }: Props) {
       <BlurView
         intensity={Platform.OS === 'android' ? 85 : 72}
         tint={isDark ? 'dark' : 'light'}
-        blurMethod="dimezisBlurViewSdk31Plus"
         style={[
           styles.glass,
           {
