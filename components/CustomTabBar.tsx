@@ -122,11 +122,7 @@ export function CustomTabBar({ state, navigation }: Props) {
                     end={{ x: 1, y: 1 }}
                     style={styles.activePill}
                   >
-                    <Feather
-                      name={tab.icon}
-                      size={19}
-                      color={tab.foreground}
-                    />
+                    <Feather name={tab.icon} size={19} color={tab.foreground} />
                     <Text
                       style={[
                         styles.label,
