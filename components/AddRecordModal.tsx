@@ -214,6 +214,12 @@ export function AddRecordModal({
   };
 
   const currency = settings.currency;
+  const splitShare =
+    selectedPeople.length > 0
+      ? Math.floor(
+          Math.round((parseFloat(amount) || 0) * 100) / selectedPeople.length,
+        ) / 100
+      : 0;
   const btnBgColor = type === 'lent' ? c.primary : c.danger;
   const btnTextColor = type === 'lent' ? '#000' : '#fff';
 
@@ -434,12 +440,7 @@ export function AddRecordModal({
                 >
                   {selectedPeople.length < 2
                     ? 'Select at least two people. The total will be divided evenly.'
-                    : `${selectedPeople.length} people selected · ${currency}${(
-                        Math.floor(
-                          Math.round((parseFloat(amount) || 0) * 100) /
-                            selectedPeople.length,
-                        ) / 100
-                      ).toFixed(2)} each.`}
+                    : `${selectedPeople.length} people selected · ${currency}${splitShare.toFixed(2)} each.`}
                 </Text>
               </>
             ) : (
@@ -490,7 +491,9 @@ export function AddRecordModal({
                           },
                         ]}
                         onPress={() => {
-                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                          Haptics.impactAsync(
+                            Haptics.ImpactFeedbackStyle.Light,
+                          );
                           setName(person.name);
                         }}
                       >
