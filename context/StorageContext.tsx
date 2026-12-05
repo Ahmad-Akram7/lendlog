@@ -58,6 +58,14 @@ interface StorageContextType {
   records: Record[];
   settings: AppSettings;
   loading: boolean;
+  createRecords: (entries: {
+    name: string;
+    amount: number;
+    type: 'lent' | 'borrowed';
+    note: string;
+    date: string;
+    dueDate: string;
+  }[]) => Promise<void>;
   createRecord: (
     name: string,
     amount: number,
@@ -190,6 +198,43 @@ export function StorageProvider({ children }: { children: React.ReactNode }) {
       .catch(() => undefined)
       .then(() => AsyncStorage.setItem(RECORDS_KEY, snapshot));
     await writeQueueRef.current;
+  };
+
+  const createRecords = async (
+    entries: {
+      name: string;
+      amount: number;
+      type: 'lent' | 'borrowed';
+      note: string;
+      date: string;
+      dueDate: string;
+    }[],
+  ) => {
+    if (entries.length === 0) return;
+    const now = new Date().toISOString();
+    const newRecords: Record[] = entries.map((entry) => {
+      const name = entry.name.trim();
+      const amount = round2(entry.amount);
+      if (!name || !Number.isFinite(amount) || amount <= 0) {
+        throw new Error('Each record needs a name and a positive amount');
+      }
+      return {
+        id: genId(),
+        type: entry.type,
+        name,
+        amount,
+        paid_amount: 0,
+        note: entry.note,
+        date: entry.date || todayStr(),
+        due_date: entry.dueDate,
+        settled: false,
+        settled_date: '',
+        payments: [],
+        created: now,
+        updated: now,
+      };
+    });
+    await saveRecords([...newRecords, ...recordsRef.current]);
   };
 
   const createRecord = async (
@@ -599,6 +644,7 @@ export function StorageProvider({ children }: { children: React.ReactNode }) {
         completeOnboarding,
         resetOnboarding,
         createRecord,
+        createRecords,
         updateRecord,
         deleteRecord,
         markSettled,
