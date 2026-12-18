@@ -221,7 +221,7 @@ export function AddRecordModal({
         ) / 100
       : 0;
   const btnBgColor = type === 'lent' ? c.primary : c.danger;
-  const btnTextColor = type === 'lent' ? '#000' : '#fff';
+  const btnTextColor = type === 'lent' ? c.primaryForeground : c.destructiveForeground;
 
   return (
     <Modal
@@ -288,7 +288,7 @@ export function AddRecordModal({
                   style={[
                     styles.typeBtnText,
                     {
-                      color: type === 'lent' ? '#000' : c.text2,
+                      color: type === 'lent' ? c.primaryForeground : c.text2,
                       fontWeight: '700',
                     },
                   ]}
@@ -310,7 +310,7 @@ export function AddRecordModal({
                   style={[
                     styles.typeBtnText,
                     {
-                      color: type === 'borrowed' ? '#fff' : c.text2,
+                      color: type === 'borrowed' ? c.destructiveForeground : c.text2,
                       fontWeight: '700',
                     },
                   ]}
@@ -939,7 +939,7 @@ export function AddRecordModal({
                           <Text
                             style={[
                               styles.primaryBtnText,
-                              { color: '#000', fontWeight: '700' },
+                              { color: c.primaryForeground, fontWeight: '700' },
                             ]}
                           >
                             Add Payment
