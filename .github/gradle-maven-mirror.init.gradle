@@ -1,0 +1,30 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+import java.net.URI
+
+def centralMirror = new URI("https://maven-central.storage-download.googleapis.com/maven2/")
+
+def redirectMavenCentral = { repository ->
+    if (repository instanceof MavenArtifactRepository &&
+        repository.url?.toString()?.startsWith("https://repo.maven.apache.org/maven2")) {
+        repository.url = centralMirror
+    }
+}
+
+gradle.beforeSettings { settings ->
+    settings.pluginManagement.repositories.all { repository ->
+        redirectMavenCentral(repository)
+    }
+    settings.pluginManagement.repositories.maven {
+        name = "GoogleMavenCentralMirror"
+        url = centralMirror
+    }
+}
+
+gradle.beforeProject { project ->
+    project.repositories.all { repository ->
+        redirectMavenCentral(repository)
+    }
+    project.buildscript.repositories.all { repository ->
+        redirectMavenCentral(repository)
+    }
+}
