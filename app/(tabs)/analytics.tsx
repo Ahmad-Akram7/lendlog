@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import React from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -47,7 +47,7 @@ export default function AnalyticsScreen() {
       showsVerticalScrollIndicator={false}
     >
       <Text
-        style={[styles.title, { color: c.text, fontFamily: 'Inter_700Bold' }]}
+        style={[styles.title, { color: c.text, fontWeight: '700' }]}
       >
         Analytics
       </Text>
@@ -89,7 +89,7 @@ export default function AnalyticsScreen() {
           <Text
             style={[
               styles.settlementTitle,
-              { color: c.text, fontFamily: 'Inter_600SemiBold' },
+              { color: c.text, fontWeight: '600' },
             ]}
           >
             Settlement rate
@@ -97,7 +97,7 @@ export default function AnalyticsScreen() {
           <Text
             style={[
               styles.settlementPct,
-              { color: c.primary, fontFamily: 'Inter_700Bold' },
+              { color: c.primary, fontWeight: '700' },
             ]}
           >
             {summary.settlementRate}%
@@ -117,7 +117,7 @@ export default function AnalyticsScreen() {
         <Text
           style={[
             styles.settlementSub,
-            { color: c.text3, fontFamily: 'Inter_400Regular' },
+            { color: c.text3, fontWeight: '400' },
           ]}
         >
           {summary.settledRecords} of {summary.totalRecords} records settled
@@ -140,7 +140,7 @@ export default function AnalyticsScreen() {
           <Text
             style={[
               styles.sectionTitle,
-              { color: c.text, fontFamily: 'Inter_700Bold' },
+              { color: c.text, fontWeight: '700' },
             ]}
           >
             Largest receivables
@@ -148,7 +148,7 @@ export default function AnalyticsScreen() {
           <Text
             style={[
               styles.sectionSub,
-              { color: c.text3, fontFamily: 'Inter_400Regular' },
+              { color: c.text3, fontWeight: '400' },
             ]}
           >
             People who owe you
@@ -167,7 +167,7 @@ export default function AnalyticsScreen() {
                 <Text
                   style={[
                     styles.rankNumText,
-                    { color: c.primary, fontFamily: 'Inter_700Bold' },
+                    { color: c.primary, fontWeight: '700' },
                   ]}
                 >
                   {i + 1}
@@ -177,7 +177,7 @@ export default function AnalyticsScreen() {
                 <Text
                   style={[
                     styles.rankName,
-                    { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                    { color: c.text, fontWeight: '600' },
                   ]}
                 >
                   {p.name}
@@ -185,7 +185,7 @@ export default function AnalyticsScreen() {
                 <Text
                   style={[
                     styles.rankSub,
-                    { color: c.text3, fontFamily: 'Inter_400Regular' },
+                    { color: c.text3, fontWeight: '400' },
                   ]}
                 >
                   {p.recordCount} records
@@ -194,7 +194,7 @@ export default function AnalyticsScreen() {
               <Text
                 style={[
                   styles.rankAmt,
-                  { color: c.primary, fontFamily: 'Inter_700Bold' },
+                  { color: c.primary, fontWeight: '700' },
                 ]}
               >
                 {fmt(p.netBalance, currency)}
@@ -210,7 +210,7 @@ export default function AnalyticsScreen() {
           <Text
             style={[
               styles.sectionTitle,
-              { color: c.text, fontFamily: 'Inter_700Bold' },
+              { color: c.text, fontWeight: '700' },
             ]}
           >
             Largest payables
@@ -218,7 +218,7 @@ export default function AnalyticsScreen() {
           <Text
             style={[
               styles.sectionSub,
-              { color: c.text3, fontFamily: 'Inter_400Regular' },
+              { color: c.text3, fontWeight: '400' },
             ]}
           >
             People you owe
@@ -237,7 +237,7 @@ export default function AnalyticsScreen() {
                 <Text
                   style={[
                     styles.rankNumText,
-                    { color: c.danger, fontFamily: 'Inter_700Bold' },
+                    { color: c.danger, fontWeight: '700' },
                   ]}
                 >
                   {i + 1}
@@ -247,7 +247,7 @@ export default function AnalyticsScreen() {
                 <Text
                   style={[
                     styles.rankName,
-                    { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                    { color: c.text, fontWeight: '600' },
                   ]}
                 >
                   {p.name}
@@ -255,7 +255,7 @@ export default function AnalyticsScreen() {
                 <Text
                   style={[
                     styles.rankSub,
-                    { color: c.text3, fontFamily: 'Inter_400Regular' },
+                    { color: c.text3, fontWeight: '400' },
                   ]}
                 >
                   {p.recordCount} records
@@ -264,7 +264,7 @@ export default function AnalyticsScreen() {
               <Text
                 style={[
                   styles.rankAmt,
-                  { color: c.danger, fontFamily: 'Inter_700Bold' },
+                  { color: c.danger, fontWeight: '700' },
                 ]}
               >
                 {fmt(Math.abs(p.netBalance), currency)}
@@ -280,7 +280,7 @@ export default function AnalyticsScreen() {
           <Text
             style={[
               styles.emptyTitle,
-              { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+              { color: c.text2, fontWeight: '600' },
             ]}
           >
             No data yet
@@ -288,7 +288,7 @@ export default function AnalyticsScreen() {
           <Text
             style={[
               styles.emptyText,
-              { color: c.text3, fontFamily: 'Inter_400Regular' },
+              { color: c.text3, fontWeight: '400' },
             ]}
           >
             Add lending records to see analytics

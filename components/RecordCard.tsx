@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import * as Haptics from 'expo-haptics';
 import React, { useEffect, useRef } from 'react';
 import {
@@ -103,7 +103,7 @@ export function RecordCard({
           <Text
             style={[
               styles.actionText,
-              { color: actionColor, fontFamily: 'Inter_500Medium' },
+              { color: actionColor, fontWeight: '500' },
             ]}
           >
             {label}
@@ -129,7 +129,7 @@ export function RecordCard({
                 <Text
                   style={[
                     styles.name,
-                    { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                    { color: c.text, fontWeight: '600' },
                   ]}
                   numberOfLines={1}
                 >
@@ -148,7 +148,7 @@ export function RecordCard({
                     <Text
                       style={[
                         styles.badgeText,
-                        { color: c.primary, fontFamily: 'Inter_500Medium' },
+                        { color: c.primary, fontWeight: '500' },
                       ]}
                     >
                       Settled
@@ -168,7 +168,7 @@ export function RecordCard({
                     <Text
                       style={[
                         styles.badgeText,
-                        { color: c.text2, fontFamily: 'Inter_400Regular' },
+                        { color: c.text2, fontWeight: '400' },
                       ]}
                     >
                       Due {record.due_date}
@@ -179,7 +179,7 @@ export function RecordCard({
               <Text
                 style={[
                   styles.amount,
-                  { color: accentColor, fontFamily: 'Inter_700Bold' },
+                  { color: accentColor, fontWeight: '700' },
                 ]}
               >
                 {fmt(record.amount, currency)}
@@ -196,7 +196,7 @@ export function RecordCard({
                 <Text
                   style={[
                     styles.typeText,
-                    { color: accentColor, fontFamily: 'Inter_600SemiBold' },
+                    { color: accentColor, fontWeight: '600' },
                   ]}
                 >
                   {record.type === 'lent' ? 'I LENT' : 'I BORROWED'}
@@ -205,7 +205,7 @@ export function RecordCard({
               <Text
                 style={[
                   styles.date,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 {record.date}
@@ -216,7 +216,7 @@ export function RecordCard({
               <Text
                 style={[
                   styles.note,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
                 numberOfLines={2}
               >
@@ -230,7 +230,7 @@ export function RecordCard({
                   <Text
                     style={[
                       styles.progressLabel,
-                      { color: c.text3, fontFamily: 'Inter_400Regular' },
+                      { color: c.text3, fontWeight: '400' },
                     ]}
                   >
                     Paid {fmt(record.paid_amount, currency)}
@@ -238,7 +238,7 @@ export function RecordCard({
                   <Text
                     style={[
                       styles.progressLabel,
-                      { color: c.text3, fontFamily: 'Inter_400Regular' },
+                      { color: c.text3, fontWeight: '400' },
                     ]}
                   >
                     Left {fmt(Math.max(0, remaining), currency)}

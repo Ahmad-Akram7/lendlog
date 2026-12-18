@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import React, { useState } from 'react';
 import {
   Alert,
@@ -47,14 +47,14 @@ export default function PeopleScreen() {
         ]}
       >
         <Text
-          style={[styles.title, { color: c.text, fontFamily: 'Inter_700Bold' }]}
+          style={[styles.title, { color: c.text, fontWeight: '700' }]}
         >
           People
         </Text>
         <Text
           style={[
             styles.subtitle,
-            { color: c.text3, fontFamily: 'Inter_400Regular' },
+            { color: c.text3, fontWeight: '400' },
           ]}
         >
           {people.length} contact{people.length !== 1 ? 's' : ''}
@@ -75,7 +75,7 @@ export default function PeopleScreen() {
             <Text
               style={[
                 styles.emptyTitle,
-                { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text2, fontWeight: '600' },
               ]}
             >
               No people yet
@@ -83,7 +83,7 @@ export default function PeopleScreen() {
             <Text
               style={[
                 styles.emptyText,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               Add a lending record to see people here

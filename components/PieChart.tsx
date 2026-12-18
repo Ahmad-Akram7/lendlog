@@ -30,7 +30,7 @@ export function PieChart({ lent, borrowed, currency }: Props) {
       <Text
         style={[
           styles.title,
-          { color: c.text, fontFamily: 'Inter_600SemiBold' },
+          { color: c.text, fontWeight: '600' },
         ]}
       >
         Lent vs Borrowed
@@ -42,7 +42,7 @@ export function PieChart({ lent, borrowed, currency }: Props) {
               <Text
                 style={[
                   styles.centerText,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 No data
@@ -72,7 +72,7 @@ export function PieChart({ lent, borrowed, currency }: Props) {
               <Text
                 style={[
                   styles.legendLabel,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 Lent
@@ -80,7 +80,7 @@ export function PieChart({ lent, borrowed, currency }: Props) {
               <Text
                 style={[
                   styles.legendValue,
-                  { color: c.primary, fontFamily: 'Inter_700Bold' },
+                  { color: c.primary, fontWeight: '700' },
                 ]}
               >
                 {currency}
@@ -89,7 +89,7 @@ export function PieChart({ lent, borrowed, currency }: Props) {
               <Text
                 style={[
                   styles.legendPct,
-                  { color: c.text3, fontFamily: 'Inter_400Regular' },
+                  { color: c.text3, fontWeight: '400' },
                 ]}
               >
                 {lentPct}%
@@ -102,7 +102,7 @@ export function PieChart({ lent, borrowed, currency }: Props) {
               <Text
                 style={[
                   styles.legendLabel,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 Borrowed
@@ -110,7 +110,7 @@ export function PieChart({ lent, borrowed, currency }: Props) {
               <Text
                 style={[
                   styles.legendValue,
-                  { color: c.danger, fontFamily: 'Inter_700Bold' },
+                  { color: c.danger, fontWeight: '700' },
                 ]}
               >
                 {currency}
@@ -119,7 +119,7 @@ export function PieChart({ lent, borrowed, currency }: Props) {
               <Text
                 style={[
                   styles.legendPct,
-                  { color: c.text3, fontFamily: 'Inter_400Regular' },
+                  { color: c.text3, fontWeight: '400' },
                 ]}
               >
                 {borrowedPct}%

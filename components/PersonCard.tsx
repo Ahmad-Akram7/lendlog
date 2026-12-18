@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import * as Haptics from 'expo-haptics';
 import React, { useEffect, useRef } from 'react';
 import {
@@ -104,7 +104,7 @@ export function PersonCard({ person, currency, onTap, onLongPress }: Props) {
             <Text
               style={[
                 styles.initial,
-                { color: avatarColor, fontFamily: 'Inter_700Bold' },
+                { color: avatarColor, fontWeight: '700' },
               ]}
             >
               {initial}
@@ -114,7 +114,7 @@ export function PersonCard({ person, currency, onTap, onLongPress }: Props) {
             <Text
               style={[
                 styles.name,
-                { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text, fontWeight: '600' },
               ]}
               numberOfLines={1}
             >
@@ -123,7 +123,7 @@ export function PersonCard({ person, currency, onTap, onLongPress }: Props) {
             <Text
               style={[
                 styles.sub,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               {person.recordCount} record{person.recordCount !== 1 ? 's' : ''}
@@ -133,7 +133,7 @@ export function PersonCard({ person, currency, onTap, onLongPress }: Props) {
             <Text
               style={[
                 styles.balance,
-                { color: netColor, fontFamily: 'Inter_700Bold' },
+                { color: netColor, fontWeight: '700' },
               ]}
             >
               {person.netBalance === 0
@@ -143,7 +143,7 @@ export function PersonCard({ person, currency, onTap, onLongPress }: Props) {
             <Text
               style={[
                 styles.balanceSub,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               {person.netBalance === 0

@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
@@ -152,7 +152,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.progressText,
-                  { color: c.text3, fontFamily: 'Inter_600SemiBold' },
+                  { color: c.text3, fontWeight: '600' },
                 ]}
               >
                 {step === 6 ? 'SUMMARY' : `STEP ${step - 1} OF 5`}
@@ -175,7 +175,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.skipBtnText,
-                  { color: c.text3, fontFamily: 'Inter_500Medium' },
+                  { color: c.text3, fontWeight: '500' },
                 ]}
               >
                 Skip
@@ -199,7 +199,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.title,
-                  { color: c.text, fontFamily: 'Inter_700Bold' },
+                  { color: c.text, fontWeight: '700' },
                 ]}
               >
                 Welcome to LendLog
@@ -207,7 +207,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.subtitle,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 A private, offline-first personal lending tracker for your
@@ -234,7 +234,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.featureTitle,
-                      { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                      { color: c.text, fontWeight: '600' },
                     ]}
                   >
                     Track Lent & Borrowed
@@ -242,7 +242,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.featureDesc,
-                      { color: c.text3, fontFamily: 'Inter_400Regular' },
+                      { color: c.text3, fontWeight: '400' },
                     ]}
                   >
                     Keep precise tabs on who owes you and who you owe with zero
@@ -269,7 +269,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.featureTitle,
-                      { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                      { color: c.text, fontWeight: '600' },
                     ]}
                   >
                     Partial Payments & History
@@ -277,7 +277,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.featureDesc,
-                      { color: c.text3, fontFamily: 'Inter_400Regular' },
+                      { color: c.text3, fontWeight: '400' },
                     ]}
                   >
                     Log repayments in installments with automatic live balance
@@ -304,7 +304,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.featureTitle,
-                      { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                      { color: c.text, fontWeight: '600' },
                     ]}
                   >
                     100% Private & Offline
@@ -312,7 +312,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.featureDesc,
-                      { color: c.text3, fontFamily: 'Inter_400Regular' },
+                      { color: c.text3, fontWeight: '400' },
                     ]}
                   >
                     Your financial data never leaves your device. No cloud, no
@@ -331,7 +331,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.primaryButtonText,
-                    { color: '#000', fontFamily: 'Inter_700Bold' },
+                    { color: '#000', fontWeight: '700' },
                   ]}
                 >
                   Get Started
@@ -347,7 +347,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.textButtonText,
-                    { color: c.text3, fontFamily: 'Inter_500Medium' },
+                    { color: c.text3, fontWeight: '500' },
                   ]}
                 >
                   Skip Setup (Use Defaults)
@@ -372,7 +372,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.title,
-                  { color: c.text, fontFamily: 'Inter_700Bold' },
+                  { color: c.text, fontWeight: '700' },
                 ]}
               >
                 Personalize Your Profile
@@ -380,7 +380,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.subtitle,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 What should we call you? Your name appears in dashboard
@@ -392,7 +392,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.inputLabel,
-                  { color: c.text3, fontFamily: 'Inter_600SemiBold' },
+                  { color: c.text3, fontWeight: '600' },
                 ]}
               >
                 YOUR DISPLAY NAME (OPTIONAL)
@@ -408,7 +408,7 @@ export default function OnboardingScreen() {
                     color: c.text,
                     backgroundColor: c.card,
                     borderColor: c.border,
-                    fontFamily: 'Inter_500Medium',
+                    fontWeight: '500',
                   },
                 ]}
                 maxLength={30}
@@ -428,7 +428,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.calloutText,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 Your name is stored locally on this phone only. You can skip
@@ -444,7 +444,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.primaryButtonText,
-                    { color: '#000', fontFamily: 'Inter_700Bold' },
+                    { color: '#000', fontWeight: '700' },
                   ]}
                 >
                   Continue
@@ -455,7 +455,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.textButtonText,
-                    { color: c.text3, fontFamily: 'Inter_500Medium' },
+                    { color: c.text3, fontWeight: '500' },
                   ]}
                 >
                   Continue without name
@@ -480,7 +480,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.title,
-                  { color: c.text, fontFamily: 'Inter_700Bold' },
+                  { color: c.text, fontWeight: '700' },
                 ]}
               >
                 Select Currency
@@ -488,7 +488,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.subtitle,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 Choose your preferred currency symbol. Default is INR (₹) for
@@ -506,7 +506,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.previewHeading,
-                  { color: c.text3, fontFamily: 'Inter_600SemiBold' },
+                  { color: c.text3, fontWeight: '600' },
                 ]}
               >
                 LIVE BALANCE PREVIEW
@@ -516,7 +516,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.previewLabel,
-                      { color: c.text3, fontFamily: 'Inter_400Regular' },
+                      { color: c.text3, fontWeight: '400' },
                     ]}
                   >
                     Total Lent
@@ -524,7 +524,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.previewVal,
-                      { color: c.primary, fontFamily: 'Inter_700Bold' },
+                      { color: c.primary, fontWeight: '700' },
                     ]}
                   >
                     {effectiveCurrency} 2,500.00
@@ -535,7 +535,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.previewLabel,
-                      { color: c.text3, fontFamily: 'Inter_400Regular' },
+                      { color: c.text3, fontWeight: '400' },
                     ]}
                   >
                     Repaid
@@ -543,7 +543,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.previewVal,
-                      { color: c.blue, fontFamily: 'Inter_700Bold' },
+                      { color: c.blue, fontWeight: '700' },
                     ]}
                   >
                     {effectiveCurrency} 1,000.00
@@ -554,7 +554,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.previewLabel,
-                      { color: c.text3, fontFamily: 'Inter_400Regular' },
+                      { color: c.text3, fontWeight: '400' },
                     ]}
                   >
                     Pending
@@ -562,7 +562,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.previewVal,
-                      { color: c.orange, fontFamily: 'Inter_700Bold' },
+                      { color: c.orange, fontWeight: '700' },
                     ]}
                   >
                     {effectiveCurrency} 1,500.00
@@ -572,7 +572,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.previewNote,
-                  { color: c.text3, fontFamily: 'Inter_400Regular' },
+                  { color: c.text3, fontWeight: '400' },
                 ]}
               >
                 Amounts maintain 2 decimal places. Currency selection adjusts
@@ -612,7 +612,7 @@ export default function OnboardingScreen() {
                           styles.symbolText,
                           {
                             color: isSelected ? c.primaryForeground : c.text,
-                            fontFamily: 'Inter_700Bold',
+                            fontWeight: '700',
                           },
                         ]}
                       >
@@ -625,7 +625,7 @@ export default function OnboardingScreen() {
                           styles.currencyName,
                           {
                             color: isSelected ? c.primary : c.text,
-                            fontFamily: 'Inter_600SemiBold',
+                            fontWeight: '600',
                           },
                         ]}
                       >
@@ -634,7 +634,7 @@ export default function OnboardingScreen() {
                       <Text
                         style={[
                           styles.currencyDesc,
-                          { color: c.text3, fontFamily: 'Inter_400Regular' },
+                          { color: c.text3, fontWeight: '400' },
                         ]}
                       >
                         {item.desc}
@@ -692,7 +692,7 @@ export default function OnboardingScreen() {
                       styles.currencyName,
                       {
                         color: isCustomCurrency ? c.primary : c.text,
-                        fontFamily: 'Inter_600SemiBold',
+                        fontWeight: '600',
                       },
                     ]}
                   >
@@ -701,7 +701,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.currencyDesc,
-                      { color: c.text3, fontFamily: 'Inter_400Regular' },
+                      { color: c.text3, fontWeight: '400' },
                     ]}
                   >
                     Type any symbol (e.g. ¥, ৳, ₩)
@@ -730,7 +730,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.inputLabel,
-                      { color: c.text3, fontFamily: 'Inter_600SemiBold' },
+                      { color: c.text3, fontWeight: '600' },
                     ]}
                   >
                     ENTER CUSTOM SYMBOL (MAX 5 CHARS)
@@ -747,7 +747,7 @@ export default function OnboardingScreen() {
                         color: c.text,
                         backgroundColor: c.card,
                         borderColor: c.border,
-                        fontFamily: 'Inter_600SemiBold',
+                        fontWeight: '600',
                       },
                     ]}
                   />
@@ -772,7 +772,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.title,
-                  { color: c.text, fontFamily: 'Inter_700Bold' },
+                  { color: c.text, fontWeight: '700' },
                 ]}
               >
                 Choose Appearance
@@ -780,7 +780,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.subtitle,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 Pick how LendLog looks. Your choice takes effect immediately.
@@ -841,7 +841,7 @@ export default function OnboardingScreen() {
                             styles.themeLabel,
                             {
                               color: isSelected ? c.primary : c.text,
-                              fontFamily: 'Inter_600SemiBold',
+                              fontWeight: '600',
                             },
                           ]}
                         >
@@ -859,7 +859,7 @@ export default function OnboardingScreen() {
                                 styles.themeBadgeText,
                                 {
                                   color: c.primary,
-                                  fontFamily: 'Inter_600SemiBold',
+                                  fontWeight: '600',
                                 },
                               ]}
                             >
@@ -871,7 +871,7 @@ export default function OnboardingScreen() {
                       <Text
                         style={[
                           styles.themeDesc,
-                          { color: c.text3, fontFamily: 'Inter_400Regular' },
+                          { color: c.text3, fontWeight: '400' },
                         ]}
                       >
                         {item.desc}
@@ -897,7 +897,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.primaryButtonText,
-                    { color: '#000', fontFamily: 'Inter_700Bold' },
+                    { color: '#000', fontWeight: '700' },
                   ]}
                 >
                   Continue
@@ -923,7 +923,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.title,
-                  { color: c.text, fontFamily: 'Inter_700Bold' },
+                  { color: c.text, fontWeight: '700' },
                 ]}
               >
                 Data & Privacy
@@ -931,7 +931,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.subtitle,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 LendLog is built from the ground up for privacy. No accounts, no
@@ -958,7 +958,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.privacyTitle,
-                      { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                      { color: c.text, fontWeight: '600' },
                     ]}
                   >
                     100% On-Device Storage
@@ -966,7 +966,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.privacyDesc,
-                      { color: c.text2, fontFamily: 'Inter_400Regular' },
+                      { color: c.text2, fontWeight: '400' },
                     ]}
                   >
                     All lending records, payments, and preferences are saved
@@ -994,7 +994,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.privacyTitle,
-                      { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                      { color: c.text, fontWeight: '600' },
                     ]}
                   >
                     Zero Analytics or Telemetry
@@ -1002,7 +1002,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.privacyDesc,
-                      { color: c.text2, fontFamily: 'Inter_400Regular' },
+                      { color: c.text2, fontWeight: '400' },
                     ]}
                   >
                     No tracking SDKs, no behavioral telemetry, no advertising
@@ -1030,7 +1030,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.privacyTitle,
-                      { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                      { color: c.text, fontWeight: '600' },
                     ]}
                   >
                     Full Backup & Restore Control
@@ -1038,7 +1038,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.privacyDesc,
-                      { color: c.text2, fontFamily: 'Inter_400Regular' },
+                      { color: c.text2, fontWeight: '400' },
                     ]}
                   >
                     You can export standard JSON backup files from the Profile
@@ -1057,7 +1057,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.primaryButtonText,
-                    { color: '#000', fontFamily: 'Inter_700Bold' },
+                    { color: '#000', fontWeight: '700' },
                   ]}
                 >
                   Review & Finish
@@ -1083,7 +1083,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.title,
-                  { color: c.text, fontFamily: 'Inter_700Bold' },
+                  { color: c.text, fontWeight: '700' },
                 ]}
               >
                 You&apos;re All Set!
@@ -1091,7 +1091,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.subtitle,
-                  { color: c.text2, fontFamily: 'Inter_400Regular' },
+                  { color: c.text2, fontWeight: '400' },
                 ]}
               >
                 Here is a summary of your setup choices. You can modify any of
@@ -1108,7 +1108,7 @@ export default function OnboardingScreen() {
               <Text
                 style={[
                   styles.summaryHeading,
-                  { color: c.text3, fontFamily: 'Inter_600SemiBold' },
+                  { color: c.text3, fontWeight: '600' },
                 ]}
               >
                 CONFIGURATION SUMMARY
@@ -1120,7 +1120,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.summaryLabel,
-                      { color: c.text3, fontFamily: 'Inter_500Medium' },
+                      { color: c.text3, fontWeight: '500' },
                     ]}
                   >
                     Display Name
@@ -1129,7 +1129,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.summaryValue,
-                    { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                    { color: c.text, fontWeight: '600' },
                   ]}
                 >
                   {profileName.trim() || 'Friend (Default)'}
@@ -1146,7 +1146,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.summaryLabel,
-                      { color: c.text3, fontFamily: 'Inter_500Medium' },
+                      { color: c.text3, fontWeight: '500' },
                     ]}
                   >
                     Currency Symbol
@@ -1155,7 +1155,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.summaryValue,
-                    { color: c.primary, fontFamily: 'Inter_700Bold' },
+                    { color: c.primary, fontWeight: '700' },
                   ]}
                 >
                   {effectiveCurrency}
@@ -1172,7 +1172,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.summaryLabel,
-                      { color: c.text3, fontFamily: 'Inter_500Medium' },
+                      { color: c.text3, fontWeight: '500' },
                     ]}
                   >
                     Theme Mode
@@ -1181,7 +1181,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.summaryValue,
-                    { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                    { color: c.text, fontWeight: '600' },
                   ]}
                 >
                   {selectedTheme === 'dark'
@@ -1202,7 +1202,7 @@ export default function OnboardingScreen() {
                   <Text
                     style={[
                       styles.summaryLabel,
-                      { color: c.text3, fontFamily: 'Inter_500Medium' },
+                      { color: c.text3, fontWeight: '500' },
                     ]}
                   >
                     Storage & Privacy
@@ -1211,7 +1211,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.summaryValue,
-                    { color: c.primary, fontFamily: 'Inter_600SemiBold' },
+                    { color: c.primary, fontWeight: '600' },
                   ]}
                 >
                   100% Local & Private
@@ -1228,7 +1228,7 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.primaryButtonText,
-                    { color: '#000', fontFamily: 'Inter_700Bold' },
+                    { color: '#000', fontWeight: '700' },
                   ]}
                 >
                   Start Using LendLog
@@ -1261,7 +1261,7 @@ export default function OnboardingScreen() {
             <Text
               style={[
                 styles.primaryButtonText,
-                { color: c.primaryForeground, fontFamily: 'Inter_700Bold' },
+                { color: c.primaryForeground, fontWeight: '700' },
               ]}
             >
               Continue

@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Haptics from 'expo-haptics';
@@ -260,7 +260,7 @@ export default function ProfileScreen() {
       <Text
         style={[
           styles.pageTitle,
-          { color: c.text, fontFamily: 'Inter_700Bold' },
+          { color: c.text, fontWeight: '700' },
         ]}
       >
         Profile
@@ -293,7 +293,7 @@ export default function ProfileScreen() {
               <Text
                 style={[
                   styles.avatarInitial,
-                  { color: c.primary, fontFamily: 'Inter_700Bold' },
+                  { color: c.primary, fontWeight: '700' },
                 ]}
               >
                 {settings.profileName.charAt(0).toUpperCase()}
@@ -314,7 +314,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.removePhotoText,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               Remove photo
@@ -333,7 +333,7 @@ export default function ProfileScreen() {
                   color: c.text,
                   borderColor: c.primary,
                   backgroundColor: c.card2,
-                  fontFamily: 'Inter_600SemiBold',
+                  fontWeight: '600',
                 },
               ]}
               autoFocus
@@ -367,7 +367,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.displayName,
-                { color: c.text, fontFamily: 'Inter_700Bold' },
+                { color: c.text, fontWeight: '700' },
               ]}
             >
               {settings.profileName}
@@ -382,7 +382,7 @@ export default function ProfileScreen() {
         <Text
           style={[
             styles.label,
-            { color: c.text3, fontFamily: 'Inter_500Medium' },
+            { color: c.text3, fontWeight: '500' },
           ]}
         >
           SYMBOL
@@ -397,7 +397,7 @@ export default function ProfileScreen() {
                 color: c.text,
                 borderColor: c.border,
                 backgroundColor: c.card2,
-                fontFamily: 'Inter_400Regular',
+                fontWeight: '400',
               },
             ]}
             placeholder="Rs."
@@ -411,7 +411,7 @@ export default function ProfileScreen() {
             onPress={handleSaveCurrency}
           >
             <Text
-              style={[styles.inlineBtnText, { fontFamily: 'Inter_700Bold' }]}
+              style={[styles.inlineBtnText, { fontWeight: '700' }]}
             >
               Save
             </Text>
@@ -426,7 +426,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.settingLabel,
-                { color: c.text, fontFamily: 'Inter_500Medium' },
+                { color: c.text, fontWeight: '500' },
               ]}
             >
               Dark Mode
@@ -434,7 +434,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.settingDesc,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               {theme === 'dark' ? 'Currently dark' : 'Currently light'}
@@ -457,7 +457,7 @@ export default function ProfileScreen() {
         <Text
           style={[
             styles.backupDesc,
-            { color: c.text2, fontFamily: 'Inter_400Regular' },
+            { color: c.text2, fontWeight: '400' },
           ]}
         >
           Export all your records as a JSON file to keep a backup, or pick a
@@ -486,7 +486,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.actionLabel,
-                { color: c.primary, fontFamily: 'Inter_600SemiBold' },
+                { color: c.primary, fontWeight: '600' },
               ]}
             >
               {backingUp ? 'Exporting…' : 'Export Backup'}
@@ -494,7 +494,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.actionDesc,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               Save a JSON file with {records.length} record
@@ -524,7 +524,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.actionLabel,
-                { color: c.blue, fontFamily: 'Inter_600SemiBold' },
+                { color: c.blue, fontWeight: '600' },
               ]}
             >
               {restoring ? 'Opening…' : 'Import & Restore'}
@@ -532,7 +532,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.actionDesc,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               Pick a backup .json file from your device
@@ -573,7 +573,7 @@ export default function ProfileScreen() {
               <Text
                 style={[
                   styles.dataStatValue,
-                  { color: item.color, fontFamily: 'Inter_700Bold' },
+                  { color: item.color, fontWeight: '700' },
                 ]}
               >
                 {item.value}
@@ -581,7 +581,7 @@ export default function ProfileScreen() {
               <Text
                 style={[
                   styles.dataStatLabel,
-                  { color: c.text3, fontFamily: 'Inter_400Regular' },
+                  { color: c.text3, fontWeight: '400' },
                 ]}
               >
                 {item.label}
@@ -616,7 +616,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.actionLabel,
-                { color: c.danger, fontFamily: 'Inter_600SemiBold' },
+                { color: c.danger, fontWeight: '600' },
               ]}
             >
               {confirmClear ? 'Tap again to confirm' : 'Clear All Data'}
@@ -624,7 +624,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.actionDesc,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               {confirmClear
@@ -647,7 +647,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.aboutName,
-                { color: c.text, fontFamily: 'Inter_700Bold' },
+                { color: c.text, fontWeight: '700' },
               ]}
             >
               LendLog
@@ -655,7 +655,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.aboutVersion,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               Version 1.0.3
@@ -665,7 +665,7 @@ export default function ProfileScreen() {
         <Text
           style={[
             styles.aboutDesc,
-            { color: c.text2, fontFamily: 'Inter_400Regular' },
+            { color: c.text2, fontWeight: '400' },
           ]}
         >
           A personal lending tracker to keep tab of money you lend or borrow
@@ -692,7 +692,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.actionLabel,
-                { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text, fontWeight: '600' },
               ]}
             >
               Re-run Setup Wizard
@@ -700,7 +700,7 @@ export default function ProfileScreen() {
             <Text
               style={[
                 styles.actionDesc,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               Step-by-step currency, theme, and profile setup
@@ -727,7 +727,7 @@ function Section({
       <Text
         style={[
           styles.sectionTitle,
-          { color: c.text3, fontFamily: 'Inter_600SemiBold' },
+          { color: c.text3, fontWeight: '600' },
         ]}
       >
         {title}

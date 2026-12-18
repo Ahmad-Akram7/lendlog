@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import * as Haptics from 'expo-haptics';
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -141,7 +141,7 @@ export function CustomTabBar({ state, navigation }: Props) {
                         styles.label,
                         {
                           color: c.text2,
-                          fontFamily: 'Inter_500Medium',
+                          fontWeight: '500',
                         },
                       ]}
                     >
@@ -222,6 +222,6 @@ const styles = StyleSheet.create({
     lineHeight: 13,
   },
   activeLabel: {
-    fontFamily: 'Inter_600SemiBold',
+    fontWeight: '600',
   },
 });

@@ -21,7 +21,7 @@ export function BarChart({ data }: Props) {
       <Text
         style={[
           styles.title,
-          { color: c.text, fontFamily: 'Inter_600SemiBold' },
+          { color: c.text, fontWeight: '600' },
         ]}
       >
         Monthly Overview
@@ -32,7 +32,7 @@ export function BarChart({ data }: Props) {
           <Text
             style={[
               styles.legendText,
-              { color: c.text2, fontFamily: 'Inter_400Regular' },
+              { color: c.text2, fontWeight: '400' },
             ]}
           >
             Lent
@@ -43,7 +43,7 @@ export function BarChart({ data }: Props) {
           <Text
             style={[
               styles.legendText,
-              { color: c.text2, fontFamily: 'Inter_400Regular' },
+              { color: c.text2, fontWeight: '400' },
             ]}
           >
             Borrowed
@@ -77,7 +77,7 @@ export function BarChart({ data }: Props) {
               <Text
                 style={[
                   styles.label,
-                  { color: c.text3, fontFamily: 'Inter_400Regular' },
+                  { color: c.text3, fontWeight: '400' },
                 ]}
               >
                 {d.month}
