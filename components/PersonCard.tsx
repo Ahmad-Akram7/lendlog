@@ -112,39 +112,25 @@ export function PersonCard({ person, currency, onTap, onLongPress }: Props) {
           </View>
           <View style={styles.info}>
             <Text
-              style={[
-                styles.name,
-                { color: c.text, fontWeight: '600' },
-              ]}
+              style={[styles.name, { color: c.text, fontWeight: '600' }]}
               numberOfLines={1}
             >
               {person.name}
             </Text>
-            <Text
-              style={[
-                styles.sub,
-                { color: c.text3, fontWeight: '400' },
-              ]}
-            >
+            <Text style={[styles.sub, { color: c.text3, fontWeight: '400' }]}>
               {person.recordCount} record{person.recordCount !== 1 ? 's' : ''}
             </Text>
           </View>
           <View style={styles.right}>
             <Text
-              style={[
-                styles.balance,
-                { color: netColor, fontWeight: '700' },
-              ]}
+              style={[styles.balance, { color: netColor, fontWeight: '700' }]}
             >
               {person.netBalance === 0
                 ? 'Settled'
                 : (netPositive ? '+' : '-') + fmt(person.netBalance, currency)}
             </Text>
             <Text
-              style={[
-                styles.balanceSub,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.balanceSub, { color: c.text3, fontWeight: '400' }]}
             >
               {person.netBalance === 0
                 ? 'all clear'

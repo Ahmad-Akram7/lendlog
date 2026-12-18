@@ -46,9 +46,7 @@ export default function AnalyticsScreen() {
       ]}
       showsVerticalScrollIndicator={false}
     >
-      <Text
-        style={[styles.title, { color: c.text, fontWeight: '700' }]}
-      >
+      <Text style={[styles.title, { color: c.text, fontWeight: '700' }]}>
         Analytics
       </Text>
 
@@ -115,10 +113,7 @@ export default function AnalyticsScreen() {
           />
         </View>
         <Text
-          style={[
-            styles.settlementSub,
-            { color: c.text3, fontWeight: '400' },
-          ]}
+          style={[styles.settlementSub, { color: c.text3, fontWeight: '400' }]}
         >
           {summary.settledRecords} of {summary.totalRecords} records settled
         </Text>
@@ -138,18 +133,12 @@ export default function AnalyticsScreen() {
       {topDebtors.length > 0 && (
         <>
           <Text
-            style={[
-              styles.sectionTitle,
-              { color: c.text, fontWeight: '700' },
-            ]}
+            style={[styles.sectionTitle, { color: c.text, fontWeight: '700' }]}
           >
             Largest receivables
           </Text>
           <Text
-            style={[
-              styles.sectionSub,
-              { color: c.text3, fontWeight: '400' },
-            ]}
+            style={[styles.sectionSub, { color: c.text3, fontWeight: '400' }]}
           >
             People who owe you
           </Text>
@@ -208,18 +197,12 @@ export default function AnalyticsScreen() {
       {topCreditors.length > 0 && (
         <>
           <Text
-            style={[
-              styles.sectionTitle,
-              { color: c.text, fontWeight: '700' },
-            ]}
+            style={[styles.sectionTitle, { color: c.text, fontWeight: '700' }]}
           >
             Largest payables
           </Text>
           <Text
-            style={[
-              styles.sectionSub,
-              { color: c.text3, fontWeight: '400' },
-            ]}
+            style={[styles.sectionSub, { color: c.text3, fontWeight: '400' }]}
           >
             People you owe
           </Text>
@@ -262,10 +245,7 @@ export default function AnalyticsScreen() {
                 </Text>
               </View>
               <Text
-                style={[
-                  styles.rankAmt,
-                  { color: c.danger, fontWeight: '700' },
-                ]}
+                style={[styles.rankAmt, { color: c.danger, fontWeight: '700' }]}
               >
                 {fmt(Math.abs(p.netBalance), currency)}
               </Text>
@@ -278,18 +258,12 @@ export default function AnalyticsScreen() {
         <View style={styles.empty}>
           <Feather name="bar-chart-2" size={40} color={c.text3} />
           <Text
-            style={[
-              styles.emptyTitle,
-              { color: c.text2, fontWeight: '600' },
-            ]}
+            style={[styles.emptyTitle, { color: c.text2, fontWeight: '600' }]}
           >
             No data yet
           </Text>
           <Text
-            style={[
-              styles.emptyText,
-              { color: c.text3, fontWeight: '400' },
-            ]}
+            style={[styles.emptyText, { color: c.text3, fontWeight: '400' }]}
           >
             Add lending records to see analytics
           </Text>

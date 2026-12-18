@@ -116,10 +116,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
             <Feather name="x" size={22} color={c.text2} />
           </TouchableOpacity>
           <Text
-            style={[
-              styles.headerTitle,
-              { color: c.text, fontWeight: '700' },
-            ]}
+            style={[styles.headerTitle, { color: c.text, fontWeight: '700' }]}
           >
             {person.name}
           </Text>
@@ -143,28 +140,19 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
             ]}
           >
             <Text
-              style={[
-                styles.netLabel,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.netLabel, { color: c.text3, fontWeight: '400' }]}
             >
               NET BALANCE
             </Text>
             <Text
-              style={[
-                styles.netValue,
-                { color: netColor, fontWeight: '700' },
-              ]}
+              style={[styles.netValue, { color: netColor, fontWeight: '700' }]}
             >
               {person.netBalance === 0
                 ? 'All Settled'
                 : (netPositive ? '+' : '-') + fmt(person.netBalance, currency)}
             </Text>
             <Text
-              style={[
-                styles.netSub,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.netSub, { color: c.text3, fontWeight: '400' }]}
             >
               {person.netBalance > 0
                 ? `${person.name} owes you`
@@ -236,10 +224,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                 Records
               </Text>
               <Text
-                style={[
-                  styles.statValue,
-                  { color: c.text, fontWeight: '700' },
-                ]}
+                style={[styles.statValue, { color: c.text, fontWeight: '700' }]}
               >
                 {person.recordCount}
               </Text>
@@ -309,10 +294,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
           )}
 
           <Text
-            style={[
-              styles.sectionTitle,
-              { color: c.text, fontWeight: '600' },
-            ]}
+            style={[styles.sectionTitle, { color: c.text, fontWeight: '600' }]}
           >
             Recent Transactions
           </Text>
@@ -335,10 +317,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                   <View style={[styles.txAccent, { backgroundColor: acc }]} />
                   <View style={{ flex: 1 }}>
                     <Text
-                      style={[
-                        styles.txType,
-                        { color: acc, fontWeight: '600' },
-                      ]}
+                      style={[styles.txType, { color: acc, fontWeight: '600' }]}
                     >
                       {r.type === 'lent' ? 'Lent' : 'Borrowed'}
                     </Text>
@@ -354,10 +333,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>
                     <Text
-                      style={[
-                        styles.txAmt,
-                        { color: acc, fontWeight: '700' },
-                      ]}
+                      style={[styles.txAmt, { color: acc, fontWeight: '700' }]}
                     >
                       {fmt(r.amount, currency)}
                     </Text>

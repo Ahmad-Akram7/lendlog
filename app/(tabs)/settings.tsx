@@ -76,20 +76,13 @@ export default function SettingsScreen() {
       ]}
       showsVerticalScrollIndicator={false}
     >
-      <Text
-        style={[styles.title, { color: c.text, fontWeight: '700' }]}
-      >
+      <Text style={[styles.title, { color: c.text, fontWeight: '700' }]}>
         Settings
       </Text>
 
       {/* Profile */}
       <Section title="Profile" c={c}>
-        <Text
-          style={[
-            styles.label,
-            { color: c.text3, fontWeight: '500' },
-          ]}
-        >
+        <Text style={[styles.label, { color: c.text3, fontWeight: '500' }]}>
           Your name
         </Text>
         <TextInput
@@ -107,12 +100,7 @@ export default function SettingsScreen() {
           placeholder="Your name"
           placeholderTextColor={c.text3}
         />
-        <Text
-          style={[
-            styles.label,
-            { color: c.text3, fontWeight: '500' },
-          ]}
-        >
+        <Text style={[styles.label, { color: c.text3, fontWeight: '500' }]}>
           Currency symbol
         </Text>
         <TextInput
@@ -255,10 +243,7 @@ export default function SettingsScreen() {
               {confirmClear ? 'Tap again to confirm' : 'Clear All Data'}
             </Text>
             <Text
-              style={[
-                styles.dangerDesc,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.dangerDesc, { color: c.text3, fontWeight: '400' }]}
             >
               {confirmClear
                 ? 'This cannot be undone — all records will be deleted'
@@ -278,10 +263,7 @@ export default function SettingsScreen() {
           </View>
           <View style={{ flex: 1 }}>
             <Text
-              style={[
-                styles.aboutName,
-                { color: c.text, fontWeight: '700' },
-              ]}
+              style={[styles.aboutName, { color: c.text, fontWeight: '700' }]}
             >
               LendLog
             </Text>
@@ -295,12 +277,7 @@ export default function SettingsScreen() {
             </Text>
           </View>
         </View>
-        <Text
-          style={[
-            styles.aboutDesc,
-            { color: c.text2, fontWeight: '400' },
-          ]}
-        >
+        <Text style={[styles.aboutDesc, { color: c.text2, fontWeight: '400' }]}>
           A personal lending tracker to keep tab of money you lend or borrow
           from friends and family.
         </Text>
@@ -319,18 +296,12 @@ export default function SettingsScreen() {
           <Feather name="compass" size={18} color={c.primary} />
           <View style={{ flex: 1 }}>
             <Text
-              style={[
-                styles.dangerLabel,
-                { color: c.text, fontWeight: '600' },
-              ]}
+              style={[styles.dangerLabel, { color: c.text, fontWeight: '600' }]}
             >
               Re-run Setup Wizard
             </Text>
             <Text
-              style={[
-                styles.dangerDesc,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.dangerDesc, { color: c.text3, fontWeight: '400' }]}
             >
               Step-by-step currency, theme, and profile setup
             </Text>
@@ -354,10 +325,7 @@ function Section({
   return (
     <View style={styles.section}>
       <Text
-        style={[
-          styles.sectionTitle,
-          { color: c.text3, fontWeight: '600' },
-        ]}
+        style={[styles.sectionTitle, { color: c.text3, fontWeight: '600' }]}
       >
         {title}
       </Text>

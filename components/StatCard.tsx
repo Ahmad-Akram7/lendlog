@@ -16,31 +16,18 @@ export function StatCard({ title, value, subtitle }: Props) {
     <View
       style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}
     >
-      <Text
-        style={[
-          styles.title,
-          { color: c.text3, fontWeight: '500' },
-        ]}
-      >
+      <Text style={[styles.title, { color: c.text3, fontWeight: '500' }]}>
         {title}
       </Text>
       <Text
-        style={[
-          styles.value,
-          { color: valueColor, fontWeight: '700' },
-        ]}
+        style={[styles.value, { color: valueColor, fontWeight: '700' }]}
         numberOfLines={1}
         adjustsFontSizeToFit
       >
         {value}
       </Text>
       {subtitle ? (
-        <Text
-          style={[
-            styles.subtitle,
-            { color: c.text3, fontWeight: '400' },
-          ]}
-        >
+        <Text style={[styles.subtitle, { color: c.text3, fontWeight: '400' }]}>
           {subtitle}
         </Text>
       ) : null}

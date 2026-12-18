@@ -18,22 +18,14 @@ export function BarChart({ data }: Props) {
         { backgroundColor: c.card, borderColor: c.border },
       ]}
     >
-      <Text
-        style={[
-          styles.title,
-          { color: c.text, fontWeight: '600' },
-        ]}
-      >
+      <Text style={[styles.title, { color: c.text, fontWeight: '600' }]}>
         Monthly Overview
       </Text>
       <View style={styles.legend}>
         <View style={styles.legendItem}>
           <View style={[styles.dot, { backgroundColor: c.primary }]} />
           <Text
-            style={[
-              styles.legendText,
-              { color: c.text2, fontWeight: '400' },
-            ]}
+            style={[styles.legendText, { color: c.text2, fontWeight: '400' }]}
           >
             Lent
           </Text>
@@ -41,10 +33,7 @@ export function BarChart({ data }: Props) {
         <View style={styles.legendItem}>
           <View style={[styles.dot, { backgroundColor: c.danger }]} />
           <Text
-            style={[
-              styles.legendText,
-              { color: c.text2, fontWeight: '400' },
-            ]}
+            style={[styles.legendText, { color: c.text2, fontWeight: '400' }]}
           >
             Borrowed
           </Text>
@@ -75,10 +64,7 @@ export function BarChart({ data }: Props) {
                 </View>
               </View>
               <Text
-                style={[
-                  styles.label,
-                  { color: c.text3, fontWeight: '400' },
-                ]}
+                style={[styles.label, { color: c.text3, fontWeight: '400' }]}
               >
                 {d.month}
               </Text>

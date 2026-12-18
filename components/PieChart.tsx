@@ -27,12 +27,7 @@ export function PieChart({ lent, borrowed, currency }: Props) {
         { backgroundColor: c.card, borderColor: c.border },
       ]}
     >
-      <Text
-        style={[
-          styles.title,
-          { color: c.text, fontWeight: '600' },
-        ]}
-      >
+      <Text style={[styles.title, { color: c.text, fontWeight: '600' }]}>
         Lent vs Borrowed
       </Text>
       <View style={styles.row}>

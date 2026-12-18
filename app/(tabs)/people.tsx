@@ -46,17 +46,10 @@ export default function PeopleScreen() {
           { paddingTop: topPad + 8, borderBottomColor: c.border },
         ]}
       >
-        <Text
-          style={[styles.title, { color: c.text, fontWeight: '700' }]}
-        >
+        <Text style={[styles.title, { color: c.text, fontWeight: '700' }]}>
           People
         </Text>
-        <Text
-          style={[
-            styles.subtitle,
-            { color: c.text3, fontWeight: '400' },
-          ]}
-        >
+        <Text style={[styles.subtitle, { color: c.text3, fontWeight: '400' }]}>
           {people.length} contact{people.length !== 1 ? 's' : ''}
         </Text>
       </View>
@@ -73,18 +66,12 @@ export default function PeopleScreen() {
           <View style={styles.empty}>
             <Feather name="users" size={40} color={c.text3} />
             <Text
-              style={[
-                styles.emptyTitle,
-                { color: c.text2, fontWeight: '600' },
-              ]}
+              style={[styles.emptyTitle, { color: c.text2, fontWeight: '600' }]}
             >
               No people yet
             </Text>
             <Text
-              style={[
-                styles.emptyText,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.emptyText, { color: c.text3, fontWeight: '400' }]}
             >
               Add a lending record to see people here
             </Text>

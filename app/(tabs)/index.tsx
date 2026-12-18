@@ -129,12 +129,7 @@ export default function HomeScreen() {
       >
         {/* Top bar */}
         <View style={styles.topBar}>
-          <Text
-            style={[
-              styles.appTitle,
-              { color: c.text, fontWeight: '700' },
-            ]}
-          >
+          <Text style={[styles.appTitle, { color: c.text, fontWeight: '700' }]}>
             LendLog
           </Text>
           <TouchableOpacity
@@ -175,30 +170,19 @@ export default function HomeScreen() {
           ]}
         >
           <Text
-            style={[
-              styles.heroLabel,
-              { color: c.primary, fontWeight: '600' },
-            ]}
+            style={[styles.heroLabel, { color: c.primary, fontWeight: '600' }]}
           >
             Net balance
           </Text>
           <Text
-            style={[
-              styles.heroAmount,
-              { color: netColor, fontWeight: '700' },
-            ]}
+            style={[styles.heroAmount, { color: netColor, fontWeight: '700' }]}
           >
             {summary.netBalance === 0
               ? `${currency}0`
               : (summary.netBalance > 0 ? '+' : '-') +
                 fmt(summary.netBalance, currency)}
           </Text>
-          <Text
-            style={[
-              styles.heroSub,
-              { color: c.text2, fontWeight: '400' },
-            ]}
-          >
+          <Text style={[styles.heroSub, { color: c.text2, fontWeight: '400' }]}>
             {netLabel}
           </Text>
           <View style={[styles.heroDivider, { backgroundColor: c.border }]} />
@@ -225,10 +209,7 @@ export default function HomeScreen() {
 
         {/* Quick actions */}
         <Text
-          style={[
-            styles.sectionTitle,
-            { color: c.text, fontWeight: '700' },
-          ]}
+          style={[styles.sectionTitle, { color: c.text, fontWeight: '700' }]}
         >
           Quick Actions
         </Text>
@@ -321,10 +302,7 @@ export default function HomeScreen() {
 
         {/* Recent activity */}
         <Text
-          style={[
-            styles.sectionTitle,
-            { color: c.text, fontWeight: '700' },
-          ]}
+          style={[styles.sectionTitle, { color: c.text, fontWeight: '700' }]}
         >
           Recent Activity
         </Text>
@@ -337,18 +315,12 @@ export default function HomeScreen() {
           >
             <Feather name="inbox" size={32} color={c.text3} />
             <Text
-              style={[
-                styles.emptyTitle,
-                { color: c.text2, fontWeight: '600' },
-              ]}
+              style={[styles.emptyTitle, { color: c.text2, fontWeight: '600' }]}
             >
               No records yet
             </Text>
             <Text
-              style={[
-                styles.emptyText,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.emptyText, { color: c.text3, fontWeight: '400' }]}
             >
               Tap + to add your first lending record
             </Text>

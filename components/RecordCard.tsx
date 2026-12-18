@@ -127,10 +127,7 @@ export function RecordCard({
             <View style={styles.topRow}>
               <View style={styles.nameRow}>
                 <Text
-                  style={[
-                    styles.name,
-                    { color: c.text, fontWeight: '600' },
-                  ]}
+                  style={[styles.name, { color: c.text, fontWeight: '600' }]}
                   numberOfLines={1}
                 >
                   {record.name}
@@ -203,10 +200,7 @@ export function RecordCard({
                 </Text>
               </View>
               <Text
-                style={[
-                  styles.date,
-                  { color: c.text2, fontWeight: '400' },
-                ]}
+                style={[styles.date, { color: c.text2, fontWeight: '400' }]}
               >
                 {record.date}
               </Text>
@@ -214,10 +208,7 @@ export function RecordCard({
 
             {record.note ? (
               <Text
-                style={[
-                  styles.note,
-                  { color: c.text2, fontWeight: '400' },
-                ]}
+                style={[styles.note, { color: c.text2, fontWeight: '400' }]}
                 numberOfLines={2}
               >
                 {record.note}
