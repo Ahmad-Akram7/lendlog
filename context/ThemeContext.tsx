@@ -19,7 +19,7 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType>({
   theme: 'dark',
-  themePreference: 'dark',
+  themePreference: 'system',
   setThemePreference: async () => {},
   toggleTheme: () => {},
 });
@@ -27,7 +27,7 @@ const ThemeContext = createContext<ThemeContextType>({
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemScheme = useColorScheme();
   const [themePreference, setThemePreferenceState] =
-    useState<ThemePreference>('dark');
+    useState<ThemePreference>('system');
 
   useEffect(() => {
     AsyncStorage.getItem('lendlog_theme').then((v) => {
@@ -43,18 +43,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemePreferenceState((prev) => {
-      const active =
-        prev === 'system'
-          ? systemScheme === 'light'
-            ? 'light'
-            : 'dark'
-          : prev;
-      const next = active === 'dark' ? 'light' : 'dark';
-      AsyncStorage.setItem('lendlog_theme', next);
-      return next;
-    });
-  }, [systemScheme]);
+    const active =
+      themePreference === 'system'
+        ? systemScheme === 'light'
+          ? 'light'
+          : 'dark'
+        : themePreference;
+    const next = active === 'dark' ? 'light' : 'dark';
+    setThemePreferenceState(next);
+    void AsyncStorage.setItem('lendlog_theme', next);
+  }, [systemScheme, themePreference]);
 
   const activeTheme: 'dark' | 'light' =
     themePreference === 'system'
