@@ -11,21 +11,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kaixhdev/lendlog/releases/latest">
+  <a href="https://github.com/Ahmad-Akram7/lendlog/releases/latest">
     <img src="https://img.shields.io/badge/%20Download%20APK-Release-brightgreen?style=for-the-badge" alt="Download APK"/>
   </a>
-</p>
-
-<p align="center">
-  <a href="https://rookieenough.github.io/Orion-Data/redirect.html?id=lendlog&icon=https%3A%2F%2Fraw.githubusercontent.com%2Fkaixhdev%2Flendlog%2Frefs%2Fheads%2Fmain%2Fscreenshots%2Fscreen-logo.png">
-    <img
-      src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/refs/heads/main/assets/orion-badge.png"
-      height="58"
-      alt="Get LendLog on Orion Store"
-    />
-  </a>
-</p>
-
 </p>
 </div>
 
@@ -82,13 +70,13 @@ Track money you lend or borrow from friends and family. Log repayments, monitor 
 ## Stack
 
 - [Expo](https://expo.dev) SDK 54 (React Native, New Architecture)
-- [Expo Router](https://expo.github.io/router) v4 — file-based navigation
+- [Expo Router](https://expo.github.io/router) v6 — file-based navigation
 - [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/) — animations
 - [React Native Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/)
 - [@expo-google-fonts/inter](https://github.com/expo/google-fonts) — Inter font family
 - [@expo/vector-icons](https://icons.expo.fyi) — icon set
 - [expo-image-picker](https://docs.expo.dev/versions/latest/sdk/imagepicker/) — profile photo
-- Local on-device storage (AsyncStorage / SQLite)
+- Local on-device storage (AsyncStorage)
 
 ---
 
@@ -117,16 +105,16 @@ preview/              # Screenshots
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22+
 - [Expo CLI](https://docs.expo.dev/get-started/installation/) (`npm install -g expo-cli`)
 - Android device or emulator
 
 ### Install
 
 ```bash
-git clone https://github.com/kaixhdev/lendlog.git
+git clone https://github.com/Ahmad-Akram7/lendlog.git
 cd LendLog
-npm install
+npm ci
 ```
 
 ### Run (Expo Go)
@@ -163,10 +151,10 @@ To restore, tap **Import & Restore** and pick the backup file. This will replace
 {
   "name": "LendLog",
   "slug": "lendlog",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "android": {
     "package": "com.lendlog.app",
-    "versionCode": 2
+    "versionCode": 5
   },
   "sdkVersion": "54.0.0"
 }
@@ -182,4 +170,4 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## Developer
 
-# **KAILASH** · [TELEGRAM](http://t.me/mrdevil12)
+# **Ahmad Akram**

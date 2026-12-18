@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import * as Haptics from 'expo-haptics';
 import React, { useState } from 'react';
 import {
@@ -86,7 +86,7 @@ export default function RecordsScreen() {
           <Text
             style={[
               styles.title,
-              { color: c.text, fontFamily: 'Inter_700Bold' },
+              { color: c.text, fontWeight: '700' },
             ]}
           >
             Transactions
@@ -100,7 +100,7 @@ export default function RecordsScreen() {
             <Text
               style={[
                 styles.badgeText,
-                { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text2, fontWeight: '600' },
               ]}
             >
               {records.length}
@@ -123,7 +123,7 @@ export default function RecordsScreen() {
             onChangeText={setSearch}
             style={[
               styles.searchInput,
-              { color: c.text, fontFamily: 'Inter_400Regular' },
+              { color: c.text, fontWeight: '400' },
             ]}
           />
           {search.length > 0 && (
@@ -139,7 +139,7 @@ export default function RecordsScreen() {
             <Text
               style={[
                 styles.summaryVal,
-                { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text, fontWeight: '600' },
               ]}
             >
               {fmt(summary.totalLent)}
@@ -147,7 +147,7 @@ export default function RecordsScreen() {
             <Text
               style={[
                 styles.summaryLabel,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               lent
@@ -160,7 +160,7 @@ export default function RecordsScreen() {
             <Text
               style={[
                 styles.summaryVal,
-                { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text, fontWeight: '600' },
               ]}
             >
               {fmt(summary.totalBorrowed)}
@@ -168,7 +168,7 @@ export default function RecordsScreen() {
             <Text
               style={[
                 styles.summaryLabel,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               borrowed
@@ -181,7 +181,7 @@ export default function RecordsScreen() {
             <Text
               style={[
                 styles.summaryVal,
-                { color: c.text, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text, fontWeight: '600' },
               ]}
             >
               {fmt(summary.pendingReceivable)}
@@ -189,7 +189,7 @@ export default function RecordsScreen() {
             <Text
               style={[
                 styles.summaryLabel,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               pending
@@ -223,7 +223,7 @@ export default function RecordsScreen() {
                   styles.chipText,
                   {
                     color: filter === item.value ? '#000' : c.text2,
-                    fontFamily: 'Inter_600SemiBold',
+                    fontWeight: '600',
                   },
                 ]}
               >
@@ -260,7 +260,7 @@ export default function RecordsScreen() {
                   styles.chipText,
                   {
                     color: sort === item.value ? c.primary : c.text3,
-                    fontFamily: 'Inter_500Medium',
+                    fontWeight: '500',
                   },
                 ]}
               >
@@ -286,7 +286,7 @@ export default function RecordsScreen() {
             <Text
               style={[
                 styles.emptyTitle,
-                { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text2, fontWeight: '600' },
               ]}
             >
               No records found
@@ -294,7 +294,7 @@ export default function RecordsScreen() {
             <Text
               style={[
                 styles.emptyText,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               {search

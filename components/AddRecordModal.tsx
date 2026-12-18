@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import * as Haptics from 'expo-haptics';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -256,7 +256,7 @@ export function AddRecordModal({
             <Text
               style={[
                 styles.title,
-                { color: c.text, fontFamily: 'Inter_700Bold' },
+                { color: c.text, fontWeight: '700' },
               ]}
             >
               {isEdit ? 'Edit Record' : 'Add Record'}
@@ -273,7 +273,7 @@ export function AddRecordModal({
             <Text
               style={[
                 styles.label,
-                { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text2, fontWeight: '600' },
               ]}
             >
               TYPE
@@ -299,7 +299,7 @@ export function AddRecordModal({
                     styles.typeBtnText,
                     {
                       color: type === 'lent' ? '#000' : c.text2,
-                      fontFamily: 'Inter_700Bold',
+                      fontWeight: '700',
                     },
                   ]}
                 >
@@ -321,7 +321,7 @@ export function AddRecordModal({
                     styles.typeBtnText,
                     {
                       color: type === 'borrowed' ? '#fff' : c.text2,
-                      fontFamily: 'Inter_700Bold',
+                      fontWeight: '700',
                     },
                   ]}
                 >
@@ -357,7 +357,7 @@ export function AddRecordModal({
                     styles.splitToggleText,
                     {
                       color: splitEqually ? c.primary : c.text,
-                      fontFamily: 'Inter_600SemiBold',
+                      fontWeight: '600',
                     },
                   ]}
                 >
@@ -378,7 +378,7 @@ export function AddRecordModal({
                 <Text
                   style={[
                     styles.label,
-                    { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                    { color: c.text2, fontWeight: '600' },
                   ]}
                 >
                   SELECT PEOPLE
@@ -435,7 +435,7 @@ export function AddRecordModal({
                 <Text
                   style={[
                     styles.splitHint,
-                    { color: c.text3, fontFamily: 'Inter_400Regular' },
+                    { color: c.text3, fontWeight: '400' },
                   ]}
                 >
                   {selectedPeople.length < 2
@@ -448,7 +448,7 @@ export function AddRecordModal({
                 <Text
                   style={[
                     styles.label,
-                    { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                    { color: c.text2, fontWeight: '600' },
                   ]}
                 >
                   PERSON NAME
@@ -464,7 +464,7 @@ export function AddRecordModal({
                       backgroundColor: c.card2,
                       borderColor: c.border,
                       color: c.text,
-                      fontFamily: 'Inter_400Regular',
+                      fontWeight: '400',
                     },
                   ]}
                 />
@@ -505,7 +505,7 @@ export function AddRecordModal({
                                 name.toLowerCase() === person.name.toLowerCase()
                                   ? c.primary
                                   : c.text2,
-                              fontFamily: 'Inter_500Medium',
+                              fontWeight: '500',
                             },
                           ]}
                         >
@@ -521,7 +521,7 @@ export function AddRecordModal({
             <Text
               style={[
                 styles.label,
-                { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text2, fontWeight: '600' },
               ]}
             >
               AMOUNT ({currency})
@@ -538,7 +538,7 @@ export function AddRecordModal({
                   backgroundColor: c.card2,
                   borderColor: c.border,
                   color: c.text,
-                  fontFamily: 'Inter_400Regular',
+                  fontWeight: '400',
                 },
               ]}
             />
@@ -560,7 +560,7 @@ export function AddRecordModal({
                   <Text
                     style={[
                       styles.chipText,
-                      { color: c.primary, fontFamily: 'Inter_600SemiBold' },
+                      { color: c.primary, fontWeight: '600' },
                     ]}
                   >
                     +{currency}
@@ -573,7 +573,7 @@ export function AddRecordModal({
             <Text
               style={[
                 styles.label,
-                { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text2, fontWeight: '600' },
               ]}
             >
               NOTE (optional)
@@ -593,7 +593,7 @@ export function AddRecordModal({
                   backgroundColor: c.card2,
                   borderColor: c.border,
                   color: c.text,
-                  fontFamily: 'Inter_400Regular',
+                  fontWeight: '400',
                 },
               ]}
             />
@@ -601,7 +601,7 @@ export function AddRecordModal({
             <Text
               style={[
                 styles.label,
-                { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text2, fontWeight: '600' },
               ]}
             >
               DATE (DD/MM/YYYY)
@@ -618,7 +618,7 @@ export function AddRecordModal({
                   backgroundColor: c.card2,
                   borderColor: c.border,
                   color: c.text,
-                  fontFamily: 'Inter_400Regular',
+                  fontWeight: '400',
                 },
               ]}
             />
@@ -653,7 +653,7 @@ export function AddRecordModal({
                       styles.chipText,
                       {
                         color: date === item.value ? c.primary : c.text2,
-                        fontFamily: 'Inter_500Medium',
+                        fontWeight: '500',
                       },
                     ]}
                   >
@@ -666,7 +666,7 @@ export function AddRecordModal({
             <Text
               style={[
                 styles.label,
-                { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text2, fontWeight: '600' },
               ]}
             >
               DUE DATE (optional)
@@ -683,7 +683,7 @@ export function AddRecordModal({
                   backgroundColor: c.card2,
                   borderColor: c.border,
                   color: c.text,
-                  fontFamily: 'Inter_400Regular',
+                  fontWeight: '400',
                 },
               ]}
             />
@@ -718,7 +718,7 @@ export function AddRecordModal({
                       styles.chipText,
                       {
                         color: dueDate === item.value ? c.orange : c.text2,
-                        fontFamily: 'Inter_500Medium',
+                        fontWeight: '500',
                       },
                     ]}
                   >
@@ -734,7 +734,7 @@ export function AddRecordModal({
                 <Text
                   style={[
                     styles.sectionTitle,
-                    { color: c.text, fontFamily: 'Inter_700Bold' },
+                    { color: c.text, fontWeight: '700' },
                   ]}
                 >
                   Payment History
@@ -750,7 +750,7 @@ export function AddRecordModal({
                     <Text
                       style={[
                         styles.payStatLabel,
-                        { color: c.text3, fontFamily: 'Inter_400Regular' },
+                        { color: c.text3, fontWeight: '400' },
                       ]}
                     >
                       Total
@@ -758,7 +758,7 @@ export function AddRecordModal({
                     <Text
                       style={[
                         styles.payStatValue,
-                        { color: c.text, fontFamily: 'Inter_700Bold' },
+                        { color: c.text, fontWeight: '700' },
                       ]}
                     >
                       {currency}
@@ -774,7 +774,7 @@ export function AddRecordModal({
                     <Text
                       style={[
                         styles.payStatLabel,
-                        { color: c.text3, fontFamily: 'Inter_400Regular' },
+                        { color: c.text3, fontWeight: '400' },
                       ]}
                     >
                       Paid
@@ -782,7 +782,7 @@ export function AddRecordModal({
                     <Text
                       style={[
                         styles.payStatValue,
-                        { color: c.primary, fontFamily: 'Inter_700Bold' },
+                        { color: c.primary, fontWeight: '700' },
                       ]}
                     >
                       {currency}
@@ -798,7 +798,7 @@ export function AddRecordModal({
                     <Text
                       style={[
                         styles.payStatLabel,
-                        { color: c.text3, fontFamily: 'Inter_400Regular' },
+                        { color: c.text3, fontWeight: '400' },
                       ]}
                     >
                       Left
@@ -806,7 +806,7 @@ export function AddRecordModal({
                     <Text
                       style={[
                         styles.payStatValue,
-                        { color: c.danger, fontFamily: 'Inter_700Bold' },
+                        { color: c.danger, fontWeight: '700' },
                       ]}
                     >
                       {currency}
@@ -845,7 +845,7 @@ export function AddRecordModal({
                       <Text
                         style={[
                           styles.payAmt,
-                          { color: c.primary, fontFamily: 'Inter_600SemiBold' },
+                          { color: c.primary, fontWeight: '600' },
                         ]}
                       >
                         {currency}
@@ -854,7 +854,7 @@ export function AddRecordModal({
                       <Text
                         style={[
                           styles.payMeta,
-                          { color: c.text3, fontFamily: 'Inter_400Regular' },
+                          { color: c.text3, fontWeight: '400' },
                         ]}
                       >
                         {p.date}
@@ -883,7 +883,7 @@ export function AddRecordModal({
                       <Text
                         style={[
                           styles.label,
-                          { color: c.text2, fontFamily: 'Inter_500Medium' },
+                          { color: c.text2, fontWeight: '500' },
                         ]}
                       >
                         PAYMENT AMOUNT
@@ -900,14 +900,14 @@ export function AddRecordModal({
                             backgroundColor: c.card2,
                             borderColor: c.border,
                             color: c.text,
-                            fontFamily: 'Inter_400Regular',
+                            fontWeight: '400',
                           },
                         ]}
                       />
                       <Text
                         style={[
                           styles.label,
-                          { color: c.text2, fontFamily: 'Inter_500Medium' },
+                          { color: c.text2, fontWeight: '500' },
                         ]}
                       >
                         NOTE
@@ -923,14 +923,14 @@ export function AddRecordModal({
                             backgroundColor: c.card2,
                             borderColor: c.border,
                             color: c.text,
-                            fontFamily: 'Inter_400Regular',
+                            fontWeight: '400',
                           },
                         ]}
                       />
                       <Text
                         style={[
                           styles.label,
-                          { color: c.text2, fontFamily: 'Inter_500Medium' },
+                          { color: c.text2, fontWeight: '500' },
                         ]}
                       >
                         DATE
@@ -947,7 +947,7 @@ export function AddRecordModal({
                             backgroundColor: c.card2,
                             borderColor: c.border,
                             color: c.text,
-                            fontFamily: 'Inter_400Regular',
+                            fontWeight: '400',
                           },
                         ]}
                       />
@@ -959,7 +959,7 @@ export function AddRecordModal({
                           <Text
                             style={[
                               styles.ghostBtnText,
-                              { color: c.text2, fontFamily: 'Inter_500Medium' },
+                              { color: c.text2, fontWeight: '500' },
                             ]}
                           >
                             Cancel
@@ -975,7 +975,7 @@ export function AddRecordModal({
                           <Text
                             style={[
                               styles.primaryBtnText,
-                              { color: '#000', fontFamily: 'Inter_700Bold' },
+                              { color: '#000', fontWeight: '700' },
                             ]}
                           >
                             Add Payment
@@ -998,7 +998,7 @@ export function AddRecordModal({
                       <Text
                         style={[
                           styles.addPayBtnText,
-                          { color: c.blue, fontFamily: 'Inter_600SemiBold' },
+                          { color: c.blue, fontWeight: '600' },
                         ]}
                       >
                         Add Installment / Payment
@@ -1023,7 +1023,7 @@ export function AddRecordModal({
                   <Text
                     style={[
                       styles.bottomSaveBtnText,
-                      { color: btnTextColor, fontFamily: 'Inter_700Bold' },
+                      { color: btnTextColor, fontWeight: '700' },
                     ]}
                   >
                     {isEdit

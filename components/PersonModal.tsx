@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import * as Haptics from 'expo-haptics';
 import React, { useState } from 'react';
 import {
@@ -118,7 +118,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
           <Text
             style={[
               styles.headerTitle,
-              { color: c.text, fontFamily: 'Inter_700Bold' },
+              { color: c.text, fontWeight: '700' },
             ]}
           >
             {person.name}
@@ -145,7 +145,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
             <Text
               style={[
                 styles.netLabel,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               NET BALANCE
@@ -153,7 +153,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
             <Text
               style={[
                 styles.netValue,
-                { color: netColor, fontFamily: 'Inter_700Bold' },
+                { color: netColor, fontWeight: '700' },
               ]}
             >
               {person.netBalance === 0
@@ -163,7 +163,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
             <Text
               style={[
                 styles.netSub,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               {person.netBalance > 0
@@ -184,7 +184,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
               <Text
                 style={[
                   styles.statLabel,
-                  { color: c.text3, fontFamily: 'Inter_400Regular' },
+                  { color: c.text3, fontWeight: '400' },
                 ]}
               >
                 Total Lent
@@ -192,7 +192,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
               <Text
                 style={[
                   styles.statValue,
-                  { color: c.primary, fontFamily: 'Inter_700Bold' },
+                  { color: c.primary, fontWeight: '700' },
                 ]}
               >
                 {fmt(person.totalLent, currency)}
@@ -207,7 +207,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
               <Text
                 style={[
                   styles.statLabel,
-                  { color: c.text3, fontFamily: 'Inter_400Regular' },
+                  { color: c.text3, fontWeight: '400' },
                 ]}
               >
                 Total Borrowed
@@ -215,7 +215,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
               <Text
                 style={[
                   styles.statValue,
-                  { color: c.danger, fontFamily: 'Inter_700Bold' },
+                  { color: c.danger, fontWeight: '700' },
                 ]}
               >
                 {fmt(person.totalBorrowed, currency)}
@@ -230,7 +230,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
               <Text
                 style={[
                   styles.statLabel,
-                  { color: c.text3, fontFamily: 'Inter_400Regular' },
+                  { color: c.text3, fontWeight: '400' },
                 ]}
               >
                 Records
@@ -238,7 +238,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
               <Text
                 style={[
                   styles.statValue,
-                  { color: c.text, fontFamily: 'Inter_700Bold' },
+                  { color: c.text, fontWeight: '700' },
                 ]}
               >
                 {person.recordCount}
@@ -256,7 +256,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
               <Text
                 style={[
                   styles.renameLabel,
-                  { color: c.text2, fontFamily: 'Inter_500Medium' },
+                  { color: c.text2, fontWeight: '500' },
                 ]}
               >
                 NEW NAME
@@ -270,7 +270,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                     color: c.text,
                     borderColor: c.border,
                     backgroundColor: c.card2,
-                    fontFamily: 'Inter_400Regular',
+                    fontWeight: '400',
                   },
                 ]}
                 placeholder="Enter new name"
@@ -285,7 +285,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                   <Text
                     style={[
                       styles.ghostBtnText,
-                      { color: c.text2, fontFamily: 'Inter_500Medium' },
+                      { color: c.text2, fontWeight: '500' },
                     ]}
                   >
                     Cancel
@@ -298,7 +298,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                   <Text
                     style={[
                       styles.primaryBtnText,
-                      { color: '#000', fontFamily: 'Inter_700Bold' },
+                      { color: '#000', fontWeight: '700' },
                     ]}
                   >
                     Rename
@@ -311,7 +311,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
           <Text
             style={[
               styles.sectionTitle,
-              { color: c.text, fontFamily: 'Inter_600SemiBold' },
+              { color: c.text, fontWeight: '600' },
             ]}
           >
             Recent Transactions
@@ -337,7 +337,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                     <Text
                       style={[
                         styles.txType,
-                        { color: acc, fontFamily: 'Inter_600SemiBold' },
+                        { color: acc, fontWeight: '600' },
                       ]}
                     >
                       {r.type === 'lent' ? 'Lent' : 'Borrowed'}
@@ -345,7 +345,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                     <Text
                       style={[
                         styles.txDate,
-                        { color: c.text3, fontFamily: 'Inter_400Regular' },
+                        { color: c.text3, fontWeight: '400' },
                       ]}
                     >
                       {r.date}
@@ -356,7 +356,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                     <Text
                       style={[
                         styles.txAmt,
-                        { color: acc, fontFamily: 'Inter_700Bold' },
+                        { color: acc, fontWeight: '700' },
                       ]}
                     >
                       {fmt(r.amount, currency)}
@@ -365,7 +365,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                       <Text
                         style={[
                           styles.txSettled,
-                          { color: c.primary, fontFamily: 'Inter_500Medium' },
+                          { color: c.primary, fontWeight: '500' },
                         ]}
                       >
                         Settled
@@ -398,7 +398,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
               <Text
                 style={[
                   styles.actionText,
-                  { color: c.primary, fontFamily: 'Inter_600SemiBold' },
+                  { color: c.primary, fontWeight: '600' },
                 ]}
               >
                 {confirmSettle ? 'Confirm?' : 'Settle All'}
@@ -424,7 +424,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
               <Text
                 style={[
                   styles.actionText,
-                  { color: c.danger, fontFamily: 'Inter_600SemiBold' },
+                  { color: c.danger, fontWeight: '600' },
                 ]}
               >
                 {confirmDelete ? 'Confirm?' : 'Delete All'}

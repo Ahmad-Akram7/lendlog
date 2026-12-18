@@ -19,7 +19,7 @@ export function StatCard({ title, value, subtitle }: Props) {
       <Text
         style={[
           styles.title,
-          { color: c.text3, fontFamily: 'Inter_500Medium' },
+          { color: c.text3, fontWeight: '500' },
         ]}
       >
         {title}
@@ -27,7 +27,7 @@ export function StatCard({ title, value, subtitle }: Props) {
       <Text
         style={[
           styles.value,
-          { color: valueColor, fontFamily: 'Inter_700Bold' },
+          { color: valueColor, fontWeight: '700' },
         ]}
         numberOfLines={1}
         adjustsFontSizeToFit
@@ -38,7 +38,7 @@ export function StatCard({ title, value, subtitle }: Props) {
         <Text
           style={[
             styles.subtitle,
-            { color: c.text3, fontFamily: 'Inter_400Regular' },
+            { color: c.text3, fontWeight: '400' },
           ]}
         >
           {subtitle}

@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
@@ -132,7 +132,7 @@ export default function HomeScreen() {
           <Text
             style={[
               styles.appTitle,
-              { color: c.text, fontFamily: 'Inter_700Bold' },
+              { color: c.text, fontWeight: '700' },
             ]}
           >
             LendLog
@@ -158,7 +158,7 @@ export default function HomeScreen() {
               <Text
                 style={[
                   styles.profileInitial,
-                  { color: c.primary, fontFamily: 'Inter_700Bold' },
+                  { color: c.primary, fontWeight: '700' },
                 ]}
               >
                 {settings.profileName.charAt(0).toUpperCase()}
@@ -177,7 +177,7 @@ export default function HomeScreen() {
           <Text
             style={[
               styles.heroLabel,
-              { color: c.primary, fontFamily: 'Inter_600SemiBold' },
+              { color: c.primary, fontWeight: '600' },
             ]}
           >
             Net balance
@@ -185,7 +185,7 @@ export default function HomeScreen() {
           <Text
             style={[
               styles.heroAmount,
-              { color: netColor, fontFamily: 'Inter_700Bold' },
+              { color: netColor, fontWeight: '700' },
             ]}
           >
             {summary.netBalance === 0
@@ -196,7 +196,7 @@ export default function HomeScreen() {
           <Text
             style={[
               styles.heroSub,
-              { color: c.text2, fontFamily: 'Inter_400Regular' },
+              { color: c.text2, fontWeight: '400' },
             ]}
           >
             {netLabel}
@@ -206,7 +206,7 @@ export default function HomeScreen() {
             <Text
               style={[
                 styles.heroFooterText,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               {summary.settlementRate}% settled
@@ -214,7 +214,7 @@ export default function HomeScreen() {
             <Text
               style={[
                 styles.heroFooterText,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               {summary.totalRecords} record
@@ -227,7 +227,7 @@ export default function HomeScreen() {
         <Text
           style={[
             styles.sectionTitle,
-            { color: c.text, fontFamily: 'Inter_700Bold' },
+            { color: c.text, fontWeight: '700' },
           ]}
         >
           Quick Actions
@@ -280,7 +280,7 @@ export default function HomeScreen() {
               <Text
                 style={[
                   styles.quickLabel,
-                  { color: c.text, fontFamily: 'Inter_500Medium' },
+                  { color: c.text, fontWeight: '500' },
                 ]}
               >
                 {item.label}
@@ -323,7 +323,7 @@ export default function HomeScreen() {
         <Text
           style={[
             styles.sectionTitle,
-            { color: c.text, fontFamily: 'Inter_700Bold' },
+            { color: c.text, fontWeight: '700' },
           ]}
         >
           Recent Activity
@@ -339,7 +339,7 @@ export default function HomeScreen() {
             <Text
               style={[
                 styles.emptyTitle,
-                { color: c.text2, fontFamily: 'Inter_600SemiBold' },
+                { color: c.text2, fontWeight: '600' },
               ]}
             >
               No records yet
@@ -347,7 +347,7 @@ export default function HomeScreen() {
             <Text
               style={[
                 styles.emptyText,
-                { color: c.text3, fontFamily: 'Inter_400Regular' },
+                { color: c.text3, fontWeight: '400' },
               ]}
             >
               Tap + to add your first lending record
@@ -382,7 +382,7 @@ export default function HomeScreen() {
             <Text
               style={[
                 styles.seeAllText,
-                { color: c.primary, fontFamily: 'Inter_600SemiBold' },
+                { color: c.primary, fontWeight: '600' },
               ]}
             >
               See All Records ({records.length})
@@ -442,7 +442,7 @@ export default function HomeScreen() {
               <Text
                 style={[
                   styles.fabMenuText,
-                  { color: '#000', fontFamily: 'Inter_700Bold' },
+                  { color: '#000', fontWeight: '700' },
                 ]}
               >
                 I Lent Money
@@ -456,7 +456,7 @@ export default function HomeScreen() {
               <Text
                 style={[
                   styles.fabMenuText,
-                  { color: '#fff', fontFamily: 'Inter_700Bold' },
+                  { color: '#fff', fontWeight: '700' },
                 ]}
               >
                 I Borrowed Money
