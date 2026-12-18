@@ -257,12 +257,7 @@ export default function ProfileScreen() {
       ]}
       showsVerticalScrollIndicator={false}
     >
-      <Text
-        style={[
-          styles.pageTitle,
-          { color: c.text, fontWeight: '700' },
-        ]}
-      >
+      <Text style={[styles.pageTitle, { color: c.text, fontWeight: '700' }]}>
         Profile
       </Text>
 
@@ -365,10 +360,7 @@ export default function ProfileScreen() {
             onPress={() => setEditingName(true)}
           >
             <Text
-              style={[
-                styles.displayName,
-                { color: c.text, fontWeight: '700' },
-              ]}
+              style={[styles.displayName, { color: c.text, fontWeight: '700' }]}
             >
               {settings.profileName}
             </Text>
@@ -379,12 +371,7 @@ export default function ProfileScreen() {
 
       {/* Currency */}
       <Section title="CURRENCY" c={c}>
-        <Text
-          style={[
-            styles.label,
-            { color: c.text3, fontWeight: '500' },
-          ]}
-        >
+        <Text style={[styles.label, { color: c.text3, fontWeight: '500' }]}>
           SYMBOL
         </Text>
         <View style={styles.inlineRow}>
@@ -410,9 +397,7 @@ export default function ProfileScreen() {
             style={[styles.inlineBtn, { backgroundColor: c.primary }]}
             onPress={handleSaveCurrency}
           >
-            <Text
-              style={[styles.inlineBtnText, { fontWeight: '700' }]}
-            >
+            <Text style={[styles.inlineBtnText, { fontWeight: '700' }]}>
               Save
             </Text>
           </TouchableOpacity>
@@ -455,10 +440,7 @@ export default function ProfileScreen() {
       {/* Backup & Restore */}
       <Section title="BACKUP & RESTORE" c={c}>
         <Text
-          style={[
-            styles.backupDesc,
-            { color: c.text2, fontWeight: '400' },
-          ]}
+          style={[styles.backupDesc, { color: c.text2, fontWeight: '400' }]}
         >
           Export all your records as a JSON file to keep a backup, or pick a
           previous backup file to restore your data.
@@ -492,10 +474,7 @@ export default function ProfileScreen() {
               {backingUp ? 'Exporting…' : 'Export Backup'}
             </Text>
             <Text
-              style={[
-                styles.actionDesc,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.actionDesc, { color: c.text3, fontWeight: '400' }]}
             >
               Save a JSON file with {records.length} record
               {records.length !== 1 ? 's' : ''}
@@ -522,18 +501,12 @@ export default function ProfileScreen() {
           </View>
           <View style={{ flex: 1 }}>
             <Text
-              style={[
-                styles.actionLabel,
-                { color: c.blue, fontWeight: '600' },
-              ]}
+              style={[styles.actionLabel, { color: c.blue, fontWeight: '600' }]}
             >
               {restoring ? 'Opening…' : 'Import & Restore'}
             </Text>
             <Text
-              style={[
-                styles.actionDesc,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.actionDesc, { color: c.text3, fontWeight: '400' }]}
             >
               Pick a backup .json file from your device
             </Text>
@@ -622,10 +595,7 @@ export default function ProfileScreen() {
               {confirmClear ? 'Tap again to confirm' : 'Clear All Data'}
             </Text>
             <Text
-              style={[
-                styles.actionDesc,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.actionDesc, { color: c.text3, fontWeight: '400' }]}
             >
               {confirmClear
                 ? 'This cannot be undone — all records will be deleted'
@@ -645,10 +615,7 @@ export default function ProfileScreen() {
           </View>
           <View style={{ flex: 1 }}>
             <Text
-              style={[
-                styles.aboutName,
-                { color: c.text, fontWeight: '700' },
-              ]}
+              style={[styles.aboutName, { color: c.text, fontWeight: '700' }]}
             >
               LendLog
             </Text>
@@ -662,12 +629,7 @@ export default function ProfileScreen() {
             </Text>
           </View>
         </View>
-        <Text
-          style={[
-            styles.aboutDesc,
-            { color: c.text2, fontWeight: '400' },
-          ]}
-        >
+        <Text style={[styles.aboutDesc, { color: c.text2, fontWeight: '400' }]}>
           A personal lending tracker to keep tab of money you lend or borrow
           from friends and family.
         </Text>
@@ -690,18 +652,12 @@ export default function ProfileScreen() {
           </View>
           <View style={{ flex: 1 }}>
             <Text
-              style={[
-                styles.actionLabel,
-                { color: c.text, fontWeight: '600' },
-              ]}
+              style={[styles.actionLabel, { color: c.text, fontWeight: '600' }]}
             >
               Re-run Setup Wizard
             </Text>
             <Text
-              style={[
-                styles.actionDesc,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.actionDesc, { color: c.text3, fontWeight: '400' }]}
             >
               Step-by-step currency, theme, and profile setup
             </Text>
@@ -725,10 +681,7 @@ function Section({
   return (
     <View style={styles.section}>
       <Text
-        style={[
-          styles.sectionTitle,
-          { color: c.text3, fontWeight: '600' },
-        ]}
+        style={[styles.sectionTitle, { color: c.text3, fontWeight: '600' }]}
       >
         {title}
       </Text>

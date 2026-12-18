@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/clean-1.1.0-release-pipeline]
   pull_request:
     branches: [main]
 
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   lint-and-test:
@@ -20,8 +20,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -31,36 +29,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Format changed files and export exact output (temporary)
-        run: |
-          files=(
-            "app/(tabs)/analytics.tsx"
-            "app/(tabs)/index.tsx"
-            "app/(tabs)/people.tsx"
-            "app/(tabs)/profile.tsx"
-            "app/(tabs)/records.tsx"
-            "app/(tabs)/settings.tsx"
-            "app/onboarding.tsx"
-            "components/AddRecordModal.tsx"
-            "components/BarChart.tsx"
-            "components/PersonCard.tsx"
-            "components/PersonModal.tsx"
-            "components/PieChart.tsx"
-            "components/RecordCard.tsx"
-            "components/StatCard.tsx"
-          )
-          npx prettier --write "${files[@]}"
-          mkdir -p /tmp/lendlog-prettier
-          cp --parents "${files[@]}" /tmp/lendlog-prettier/
-          tar -czf /tmp/lendlog-prettier.tar.gz -C /tmp/lendlog-prettier .
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "app/(tabs)" app/onboarding.tsx components
-          if ! git diff --cached --quiet; then
-            git commit -m "Apply Prettier formatting to release optimization"
-            git push origin "HEAD:${GITHUB_HEAD_REF}"
-          fi
 
       - name: Run ESLint and Prettier
         run: npm run lint

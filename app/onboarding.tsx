@@ -197,18 +197,12 @@ export default function OnboardingScreen() {
                 <Feather name="book-open" size={44} color={c.primary} />
               </View>
               <Text
-                style={[
-                  styles.title,
-                  { color: c.text, fontWeight: '700' },
-                ]}
+                style={[styles.title, { color: c.text, fontWeight: '700' }]}
               >
                 Welcome to LendLog
               </Text>
               <Text
-                style={[
-                  styles.subtitle,
-                  { color: c.text2, fontWeight: '400' },
-                ]}
+                style={[styles.subtitle, { color: c.text2, fontWeight: '400' }]}
               >
                 A private, offline-first personal lending tracker for your
                 friends, family, and colleagues.
@@ -370,18 +364,12 @@ export default function OnboardingScreen() {
                 <Feather name="user" size={28} color={c.primary} />
               </View>
               <Text
-                style={[
-                  styles.title,
-                  { color: c.text, fontWeight: '700' },
-                ]}
+                style={[styles.title, { color: c.text, fontWeight: '700' }]}
               >
                 Personalize Your Profile
               </Text>
               <Text
-                style={[
-                  styles.subtitle,
-                  { color: c.text2, fontWeight: '400' },
-                ]}
+                style={[styles.subtitle, { color: c.text2, fontWeight: '400' }]}
               >
                 What should we call you? Your name appears in dashboard
                 greetings and exported statements.
@@ -478,18 +466,12 @@ export default function OnboardingScreen() {
                 <Feather name="dollar-sign" size={28} color={c.primary} />
               </View>
               <Text
-                style={[
-                  styles.title,
-                  { color: c.text, fontWeight: '700' },
-                ]}
+                style={[styles.title, { color: c.text, fontWeight: '700' }]}
               >
                 Select Currency
               </Text>
               <Text
-                style={[
-                  styles.subtitle,
-                  { color: c.text2, fontWeight: '400' },
-                ]}
+                style={[styles.subtitle, { color: c.text2, fontWeight: '400' }]}
               >
                 Choose your preferred currency symbol. Default is INR (₹) for
                 Indian users.
@@ -770,18 +752,12 @@ export default function OnboardingScreen() {
                 <Feather name="moon" size={28} color={c.primary} />
               </View>
               <Text
-                style={[
-                  styles.title,
-                  { color: c.text, fontWeight: '700' },
-                ]}
+                style={[styles.title, { color: c.text, fontWeight: '700' }]}
               >
                 Choose Appearance
               </Text>
               <Text
-                style={[
-                  styles.subtitle,
-                  { color: c.text2, fontWeight: '400' },
-                ]}
+                style={[styles.subtitle, { color: c.text2, fontWeight: '400' }]}
               >
                 Pick how LendLog looks. Your choice takes effect immediately.
               </Text>
@@ -921,18 +897,12 @@ export default function OnboardingScreen() {
                 <Feather name="shield" size={28} color={c.primary} />
               </View>
               <Text
-                style={[
-                  styles.title,
-                  { color: c.text, fontWeight: '700' },
-                ]}
+                style={[styles.title, { color: c.text, fontWeight: '700' }]}
               >
                 Data & Privacy
               </Text>
               <Text
-                style={[
-                  styles.subtitle,
-                  { color: c.text2, fontWeight: '400' },
-                ]}
+                style={[styles.subtitle, { color: c.text2, fontWeight: '400' }]}
               >
                 LendLog is built from the ground up for privacy. No accounts, no
                 servers, no telemetry.
@@ -1081,18 +1051,12 @@ export default function OnboardingScreen() {
                 <Feather name="check-circle" size={32} color={c.primary} />
               </View>
               <Text
-                style={[
-                  styles.title,
-                  { color: c.text, fontWeight: '700' },
-                ]}
+                style={[styles.title, { color: c.text, fontWeight: '700' }]}
               >
                 You&apos;re All Set!
               </Text>
               <Text
-                style={[
-                  styles.subtitle,
-                  { color: c.text2, fontWeight: '400' },
-                ]}
+                style={[styles.subtitle, { color: c.text2, fontWeight: '400' }]}
               >
                 Here is a summary of your setup choices. You can modify any of
                 these at any time in Profile & Settings.

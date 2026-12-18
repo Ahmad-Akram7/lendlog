@@ -253,12 +253,7 @@ export function AddRecordModal({
             >
               <Feather name="x" size={24} color={c.text} />
             </TouchableOpacity>
-            <Text
-              style={[
-                styles.title,
-                { color: c.text, fontWeight: '700' },
-              ]}
-            >
+            <Text style={[styles.title, { color: c.text, fontWeight: '700' }]}>
               {isEdit ? 'Edit Record' : 'Add Record'}
             </Text>
             <View style={{ width: 40 }} />
@@ -270,12 +265,7 @@ export function AddRecordModal({
             contentContainerStyle={styles.form}
             keyboardShouldPersistTaps="handled"
           >
-            <Text
-              style={[
-                styles.label,
-                { color: c.text2, fontWeight: '600' },
-              ]}
-            >
+            <Text style={[styles.label, { color: c.text2, fontWeight: '600' }]}>
               TYPE
             </Text>
             <View
@@ -376,10 +366,7 @@ export function AddRecordModal({
             {splitEqually ? (
               <>
                 <Text
-                  style={[
-                    styles.label,
-                    { color: c.text2, fontWeight: '600' },
-                  ]}
+                  style={[styles.label, { color: c.text2, fontWeight: '600' }]}
                 >
                   SELECT PEOPLE
                 </Text>
@@ -446,10 +433,7 @@ export function AddRecordModal({
             ) : (
               <>
                 <Text
-                  style={[
-                    styles.label,
-                    { color: c.text2, fontWeight: '600' },
-                  ]}
+                  style={[styles.label, { color: c.text2, fontWeight: '600' }]}
                 >
                   PERSON NAME
                 </Text>
@@ -518,12 +502,7 @@ export function AddRecordModal({
               </>
             )}
 
-            <Text
-              style={[
-                styles.label,
-                { color: c.text2, fontWeight: '600' },
-              ]}
-            >
+            <Text style={[styles.label, { color: c.text2, fontWeight: '600' }]}>
               AMOUNT ({currency})
             </Text>
             <TextInput
@@ -570,12 +549,7 @@ export function AddRecordModal({
               ))}
             </ScrollView>
 
-            <Text
-              style={[
-                styles.label,
-                { color: c.text2, fontWeight: '600' },
-              ]}
-            >
+            <Text style={[styles.label, { color: c.text2, fontWeight: '600' }]}>
               NOTE (optional)
             </Text>
             <TextInput
@@ -598,12 +572,7 @@ export function AddRecordModal({
               ]}
             />
 
-            <Text
-              style={[
-                styles.label,
-                { color: c.text2, fontWeight: '600' },
-              ]}
-            >
+            <Text style={[styles.label, { color: c.text2, fontWeight: '600' }]}>
               DATE (DD/MM/YYYY)
             </Text>
             <TextInput
@@ -663,12 +632,7 @@ export function AddRecordModal({
               ))}
             </ScrollView>
 
-            <Text
-              style={[
-                styles.label,
-                { color: c.text2, fontWeight: '600' },
-              ]}
-            >
+            <Text style={[styles.label, { color: c.text2, fontWeight: '600' }]}>
               DUE DATE (optional)
             </Text>
             <TextInput

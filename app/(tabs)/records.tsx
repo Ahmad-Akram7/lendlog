@@ -83,12 +83,7 @@ export default function RecordsScreen() {
         ]}
       >
         <View style={styles.titleRow}>
-          <Text
-            style={[
-              styles.title,
-              { color: c.text, fontWeight: '700' },
-            ]}
-          >
+          <Text style={[styles.title, { color: c.text, fontWeight: '700' }]}>
             Transactions
           </Text>
           <View
@@ -98,10 +93,7 @@ export default function RecordsScreen() {
             ]}
           >
             <Text
-              style={[
-                styles.badgeText,
-                { color: c.text2, fontWeight: '600' },
-              ]}
+              style={[styles.badgeText, { color: c.text2, fontWeight: '600' }]}
             >
               {records.length}
             </Text>
@@ -121,10 +113,7 @@ export default function RecordsScreen() {
             placeholderTextColor={c.text3}
             value={search}
             onChangeText={setSearch}
-            style={[
-              styles.searchInput,
-              { color: c.text, fontWeight: '400' },
-            ]}
+            style={[styles.searchInput, { color: c.text, fontWeight: '400' }]}
           />
           {search.length > 0 && (
             <TouchableOpacity onPress={() => setSearch('')}>
@@ -137,10 +126,7 @@ export default function RecordsScreen() {
         <View style={styles.summaryStrip}>
           <View style={styles.summaryItem}>
             <Text
-              style={[
-                styles.summaryVal,
-                { color: c.text, fontWeight: '600' },
-              ]}
+              style={[styles.summaryVal, { color: c.text, fontWeight: '600' }]}
             >
               {fmt(summary.totalLent)}
             </Text>
@@ -158,10 +144,7 @@ export default function RecordsScreen() {
           />
           <View style={styles.summaryItem}>
             <Text
-              style={[
-                styles.summaryVal,
-                { color: c.text, fontWeight: '600' },
-              ]}
+              style={[styles.summaryVal, { color: c.text, fontWeight: '600' }]}
             >
               {fmt(summary.totalBorrowed)}
             </Text>
@@ -179,10 +162,7 @@ export default function RecordsScreen() {
           />
           <View style={styles.summaryItem}>
             <Text
-              style={[
-                styles.summaryVal,
-                { color: c.text, fontWeight: '600' },
-              ]}
+              style={[styles.summaryVal, { color: c.text, fontWeight: '600' }]}
             >
               {fmt(summary.pendingReceivable)}
             </Text>
@@ -284,18 +264,12 @@ export default function RecordsScreen() {
           <View style={styles.empty}>
             <Feather name="inbox" size={40} color={c.text3} />
             <Text
-              style={[
-                styles.emptyTitle,
-                { color: c.text2, fontWeight: '600' },
-              ]}
+              style={[styles.emptyTitle, { color: c.text2, fontWeight: '600' }]}
             >
               No records found
             </Text>
             <Text
-              style={[
-                styles.emptyText,
-                { color: c.text3, fontWeight: '400' },
-              ]}
+              style={[styles.emptyText, { color: c.text3, fontWeight: '400' }]}
             >
               {search
                 ? 'Try a different search term'
