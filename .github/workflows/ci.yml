@@ -30,6 +30,36 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Format changed files and export exact output (temporary)
+        run: |
+          files=(
+            "app/(tabs)/analytics.tsx"
+            "app/(tabs)/index.tsx"
+            "app/(tabs)/people.tsx"
+            "app/(tabs)/profile.tsx"
+            "app/(tabs)/records.tsx"
+            "app/(tabs)/settings.tsx"
+            "app/onboarding.tsx"
+            "components/AddRecordModal.tsx"
+            "components/BarChart.tsx"
+            "components/PersonCard.tsx"
+            "components/PersonModal.tsx"
+            "components/PieChart.tsx"
+            "components/RecordCard.tsx"
+            "components/StatCard.tsx"
+          )
+          npx prettier --write "${files[@]}"
+          mkdir -p /tmp/lendlog-prettier
+          cp --parents "${files[@]}" /tmp/lendlog-prettier/
+          tar -czf /tmp/lendlog-prettier.tar.gz -C /tmp/lendlog-prettier .
+
+      - name: Upload exact formatted source (temporary)
+        uses: actions/upload-artifact@v4
+        with:
+          name: lendlog-prettier-formatted
+          path: /tmp/lendlog-prettier.tar.gz
+          retention-days: 1
+
       - name: Run ESLint and Prettier
         run: npm run lint
 
