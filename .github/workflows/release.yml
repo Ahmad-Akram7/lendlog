@@ -1,57 +1,103 @@
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags:
-      - 'v*'
+      - 'v1.*'
 
 permissions:
   contents: write
 
+concurrency:
+  group: lendlog-release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
-    name: Build & Publish Release
+    name: Build and publish signed Android release
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Run TypeScript typecheck
-        run: npm run typecheck
+      - name: Run release checks
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test --if-present
 
-      - name: Build release APK
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Verify Gradle dependency mirror configuration
+        run: test -s "$GITHUB_WORKSPACE/.github/gradle-maven-mirror.init.gradle"
+
+      - name: Load production upload key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.LENDLOG_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.LENDLOG_UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.LENDLOG_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.LENDLOG_UPLOAD_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "Missing LENDLOG_UPLOAD_KEYSTORE_BASE64 secret"; exit 1; }
+          test -n "$STORE_PASSWORD" || { echo "Missing LENDLOG_UPLOAD_STORE_PASSWORD secret"; exit 1; }
+          test -n "$KEY_ALIAS" || { echo "Missing LENDLOG_UPLOAD_KEY_ALIAS secret"; exit 1; }
+          test -n "$KEY_PASSWORD" || { echo "Missing LENDLOG_UPLOAD_KEY_PASSWORD secret"; exit 1; }
+          KEYSTORE_PATH="$RUNNER_TEMP/lendlog-upload.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          test -s "$KEYSTORE_PATH"
+          {
+            echo "LENDLOG_UPLOAD_STORE_FILE=$KEYSTORE_PATH"
+            echo "LENDLOG_UPLOAD_STORE_PASSWORD=$STORE_PASSWORD"
+            echo "LENDLOG_UPLOAD_KEY_ALIAS=$KEY_ALIAS"
+            echo "LENDLOG_UPLOAD_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+
+      - name: Build signed Android App Bundle
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew clean bundleRelease -PbuildAppBundle=true --no-daemon --init-script "$GITHUB_WORKSPACE/.github/gradle-maven-mirror.init.gradle"
+          mkdir -p "$RUNNER_TEMP/lendlog-release"
+          cp app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/lendlog-release/LendLog-1.1.1.aab"
 
-      - name: Prepare Release Artifacts
+      - name: Build signed ABI-specific APKs
+        working-directory: android
         run: |
-          mkdir -p release-artifacts
-          cp android/app/build/outputs/apk/release/app-release.apk release-artifacts/LendLog-${{ github.ref_name }}.apk 2>/dev/null || cp android/app/build/outputs/apk/release/*.apk release-artifacts/LendLog-${{ github.ref_name }}.apk
-          cd release-artifacts
-          sha256sum LendLog-${{ github.ref_name }}.apk > SHA256SUMS.txt
+          ./gradlew clean assembleRelease --no-daemon --init-script "$GITHUB_WORKSPACE/.github/gradle-maven-mirror.init.gradle"
+          cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/lendlog-release/"
 
-      - name: Create GitHub Release
+      - name: Verify release signatures
+        run: |
+          jarsigner -verify "$RUNNER_TEMP/lendlog-release/LendLog-1.1.1.aab"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          for apk in "$RUNNER_TEMP"/lendlog-release/*.apk; do
+            "$APKSIGNER" verify --verbose "$apk"
+          done
+
+      - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            release-artifacts/*
+          tag_name: v1.1.1
+          name: LendLog v1.1.1
+          target_commitish: main
           draft: false
           prerelease: false
+          make_latest: true
+          fail_on_unmatched_files: true
           generate_release_notes: true
+          files: ${{ runner.temp }}/lendlog-release/*

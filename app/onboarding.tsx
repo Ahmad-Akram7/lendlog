@@ -325,12 +325,16 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.primaryButtonText,
-                    { color: '#000', fontWeight: '700' },
+                    { color: c.primaryForeground, fontWeight: '700' },
                   ]}
                 >
                   Get Started
                 </Text>
-                <Feather name="arrow-right" size={20} color="#000" />
+                <Feather
+                  name="arrow-right"
+                  size={20}
+                  color={c.primaryForeground}
+                />
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -432,12 +436,16 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.primaryButtonText,
-                    { color: '#000', fontWeight: '700' },
+                    { color: c.primaryForeground, fontWeight: '700' },
                   ]}
                 >
                   Continue
                 </Text>
-                <Feather name="arrow-right" size={20} color="#000" />
+                <Feather
+                  name="arrow-right"
+                  size={20}
+                  color={c.primaryForeground}
+                />
               </TouchableOpacity>
               <TouchableOpacity style={styles.textButton} onPress={nextStep}>
                 <Text
@@ -807,7 +815,7 @@ export default function OnboardingScreen() {
                       <Feather
                         name={item.icon as any}
                         size={22}
-                        color={isSelected ? '#000' : c.text}
+                        color={isSelected ? c.primaryForeground : c.text}
                       />
                     </View>
                     <View style={styles.themeMeta}>
@@ -873,12 +881,16 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.primaryButtonText,
-                    { color: '#000', fontWeight: '700' },
+                    { color: c.primaryForeground, fontWeight: '700' },
                   ]}
                 >
                   Continue
                 </Text>
-                <Feather name="arrow-right" size={20} color="#000" />
+                <Feather
+                  name="arrow-right"
+                  size={20}
+                  color={c.primaryForeground}
+                />
               </TouchableOpacity>
             </View>
           </View>
@@ -1027,12 +1039,16 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.primaryButtonText,
-                    { color: '#000', fontWeight: '700' },
+                    { color: c.primaryForeground, fontWeight: '700' },
                   ]}
                 >
                   Review & Finish
                 </Text>
-                <Feather name="arrow-right" size={20} color="#000" />
+                <Feather
+                  name="arrow-right"
+                  size={20}
+                  color={c.primaryForeground}
+                />
               </TouchableOpacity>
             </View>
           </View>
@@ -1192,12 +1208,16 @@ export default function OnboardingScreen() {
                 <Text
                   style={[
                     styles.primaryButtonText,
-                    { color: '#000', fontWeight: '700' },
+                    { color: c.primaryForeground, fontWeight: '700' },
                   ]}
                 >
                   Start Using LendLog
                 </Text>
-                <Feather name="arrow-right" size={20} color="#000" />
+                <Feather
+                  name="arrow-right"
+                  size={20}
+                  color={c.primaryForeground}
+                />
               </TouchableOpacity>
             </View>
           </View>

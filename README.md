@@ -125,15 +125,18 @@ npx expo start
 
 Scan the QR code with the [Expo Go](https://expo.dev/client) app on your Android device.
 
-### Build APK
+### Build and publish
 
-```bash
-# Local build (requires Android SDK)
-npx expo run:android
+GitHub Actions builds ABI-split verification APKs and a verification AAB. Those CI artifacts use the debug key and are **not** store-upload files.
 
-# Cloud build via EAS
-eas build -p android --profile preview
-```
+For a production-signed release, add these repository Actions secrets:
+
+- `LENDLOG_UPLOAD_KEYSTORE_BASE64`
+- `LENDLOG_UPLOAD_STORE_PASSWORD`
+- `LENDLOG_UPLOAD_KEY_ALIAS`
+- `LENDLOG_UPLOAD_KEY_PASSWORD`
+
+Then run **Publish Android Release** from the Actions tab. It signs an AAB and APKs with your upload key and creates a GitHub release. Upload the signed AAB to your Play Console after creating this new app listing and enabling Play App Signing.
 
 ---
 
@@ -151,10 +154,10 @@ To restore, tap **Import & Restore** and pick the backup file. This will replace
 {
   "name": "LendLog",
   "slug": "lendlog",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "android": {
-    "package": "com.lendlog.app",
-    "versionCode": 5
+    "package": "com.ahmadakram.lendlog",
+    "versionCode": 6
   },
   "sdkVersion": "54.0.0"
 }

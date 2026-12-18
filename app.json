@@ -2,7 +2,7 @@
   "expo": {
     "name": "LendLog",
     "slug": "lendlog",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "lendlog",
@@ -11,18 +11,18 @@
     "splash": {
       "image": "./assets/images/icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0A0A0A"
+      "backgroundColor": "#111311"
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.lendlog.app"
+      "bundleIdentifier": "com.ahmadakram.lendlog"
     },
     "android": {
-      "package": "com.lendlog.app",
-      "versionCode": 5,
+      "package": "com.ahmadakram.lendlog",
+      "versionCode": 6,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.png",
-        "backgroundColor": "#0A0A0A"
+        "backgroundColor": "#111311"
       },
       "permissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
