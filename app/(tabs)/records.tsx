@@ -202,7 +202,7 @@ export default function RecordsScreen() {
                 style={[
                   styles.chipText,
                   {
-                    color: filter === item.value ? '#000' : c.text2,
+                    color: filter === item.value ? c.primaryForeground : c.text2,
                     fontWeight: '600',
                   },
                 ]}
