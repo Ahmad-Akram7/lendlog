@@ -339,7 +339,7 @@ export default function ProfileScreen() {
               onPress={handleSaveName}
               style={[styles.iconBtn, { backgroundColor: c.primary }]}
             >
-              <Feather name="check" size={16} color="#000" />
+              <Feather name="check" size={16} color={c.primaryForeground} />
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => {
