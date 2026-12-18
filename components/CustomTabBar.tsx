@@ -12,42 +12,33 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useThemeContext } from '@/context/ThemeContext';
 
 const TABS = [
   {
     name: 'index',
     label: 'Home',
     icon: 'home',
-    colors: ['#2F9E68', '#176B50'] as const,
-    foreground: '#FFFFFF',
   },
   {
     name: 'records',
     label: 'Records',
     icon: 'layers',
-    colors: ['#4389E8', '#315FC4'] as const,
-    foreground: '#FFFFFF',
   },
   {
     name: 'people',
     label: 'People',
     icon: 'users',
-    colors: ['#A477E8', '#7950C8'] as const,
-    foreground: '#FFFFFF',
   },
   {
     name: 'analytics',
     label: 'Analytics',
     icon: 'activity',
-    colors: ['#E39A45', '#C66B32'] as const,
-    foreground: '#FFFFFF',
   },
   {
     name: 'profile',
     label: 'Profile',
     icon: 'user',
-    colors: ['#E27691', '#C34E78'] as const,
-    foreground: '#FFFFFF',
   },
 ] as const;
 
@@ -58,8 +49,9 @@ interface Props {
 
 export function CustomTabBar({ state, navigation }: Props) {
   const c = useColors();
+  const { theme } = useThemeContext();
   const insets = useSafeAreaInsets();
-  const isDark = c.background === '#111311';
+  const isDark = theme === 'dark';
   const currentName = state.routes[state.index]?.name;
 
   return (
@@ -117,17 +109,17 @@ export function CustomTabBar({ state, navigation }: Props) {
               >
                 {isActive ? (
                   <LinearGradient
-                    colors={tab.colors}
+                    colors={c.primaryGradient}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                     style={styles.activePill}
                   >
-                    <Feather name={tab.icon} size={19} color={tab.foreground} />
+                    <Feather name={tab.icon} size={19} color={c.primaryForeground} />
                     <Text
                       style={[
                         styles.label,
                         styles.activeLabel,
-                        { color: tab.foreground },
+                        { color: c.primaryForeground },
                       ]}
                     >
                       {tab.label}
