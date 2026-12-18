@@ -410,7 +410,7 @@ export default function HomeScreen() {
               style={[styles.fabMenuBtn, { backgroundColor: c.primary }]}
               onPress={() => openAdd('lent')}
             >
-              <Feather name="arrow-up-right" size={18} color="#000" />
+              <Feather name="arrow-up-right" size={18} color={c.primaryForeground} />
               <Text
                 style={[
                   styles.fabMenuText,
