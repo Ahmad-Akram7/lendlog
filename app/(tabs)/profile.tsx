@@ -296,7 +296,7 @@ export default function ProfileScreen() {
             </View>
           )}
           <View style={[styles.cameraBtn, { backgroundColor: c.primary }]}>
-            <Feather name="camera" size={13} color="#000" />
+            <Feather name="camera" size={13} color={c.primaryForeground} />
           </View>
         </Pressable>
 
@@ -625,7 +625,7 @@ export default function ProfileScreen() {
                 { color: c.text3, fontWeight: '400' },
               ]}
             >
-              Version 1.0.3
+              Version 1.1.1
             </Text>
           </View>
         </View>
@@ -782,7 +782,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  inlineBtnText: { fontSize: 14, color: '#000' },
+  inlineBtnText: { fontSize: 14 },
   settingRow: {
     flexDirection: 'row',
     alignItems: 'center',
