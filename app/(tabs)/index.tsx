@@ -382,7 +382,7 @@ export default function HomeScreen() {
           setShowFabMenu(true);
         }}
       >
-        <Feather name="plus" size={26} color="#000" />
+        <Feather name="plus" size={26} color={c.primaryForeground} />
       </TouchableOpacity>
 
       {/* FAB Menu Modal */}
@@ -414,7 +414,7 @@ export default function HomeScreen() {
               <Text
                 style={[
                   styles.fabMenuText,
-                  { color: '#000', fontWeight: '700' },
+                  { color: c.primaryForeground, fontWeight: '700' },
                 ]}
               >
                 I Lent Money
@@ -424,11 +424,11 @@ export default function HomeScreen() {
               style={[styles.fabMenuBtn, { backgroundColor: c.danger }]}
               onPress={() => openAdd('borrowed')}
             >
-              <Feather name="arrow-down-left" size={18} color="#fff" />
+              <Feather name="arrow-down-left" size={18} color={c.destructiveForeground} />
               <Text
                 style={[
                   styles.fabMenuText,
-                  { color: '#fff', fontWeight: '700' },
+                  { color: c.destructiveForeground, fontWeight: '700' },
                 ]}
               >
                 I Borrowed Money
