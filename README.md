@@ -73,7 +73,7 @@ Track money you lend or borrow from friends and family. Log repayments, monitor 
 - [Expo Router](https://expo.github.io/router) v6 — file-based navigation
 - [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/) — animations
 - [React Native Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/)
-- [@expo-google-fonts/inter](https://github.com/expo/google-fonts) — Inter font family
+- Platform-native system typography with consistent font weights
 - [@expo/vector-icons](https://icons.expo.fyi) — icon set
 - [expo-image-picker](https://docs.expo.dev/versions/latest/sdk/imagepicker/) — profile photo
 - Local on-device storage (AsyncStorage)
@@ -106,7 +106,7 @@ preview/              # Screenshots
 ### Prerequisites
 
 - Node.js 22+
-- [Expo CLI](https://docs.expo.dev/get-started/installation/) (`npm install -g expo-cli`)
+- Expo CLI via `npx expo` (no global install required)
 - Android device or emulator
 
 ### Install
