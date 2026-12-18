@@ -126,7 +126,7 @@ export default function SettingsScreen() {
           <Text
             style={[
               styles.primaryBtnText,
-              { color: '#000', fontWeight: '700' },
+              { color: c.primaryForeground, fontWeight: '700' },
             ]}
           >
             Save Profile
@@ -273,7 +273,7 @@ export default function SettingsScreen() {
                 { color: c.text3, fontWeight: '400' },
               ]}
             >
-              Version 1.0.3
+              Version 1.1.1
             </Text>
           </View>
         </View>
