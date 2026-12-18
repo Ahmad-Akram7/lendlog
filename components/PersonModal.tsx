@@ -283,7 +283,7 @@ export function PersonModal({ person, visible, onClose, onEditRecord }: Props) {
                   <Text
                     style={[
                       styles.primaryBtnText,
-                      { color: '#000', fontWeight: '700' },
+                      { color: c.primaryForeground, fontWeight: '700' },
                     ]}
                   >
                     Rename
