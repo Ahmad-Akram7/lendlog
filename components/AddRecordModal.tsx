@@ -221,7 +221,8 @@ export function AddRecordModal({
         ) / 100
       : 0;
   const btnBgColor = type === 'lent' ? c.primary : c.danger;
-  const btnTextColor = type === 'lent' ? c.primaryForeground : c.destructiveForeground;
+  const btnTextColor =
+    type === 'lent' ? c.primaryForeground : c.destructiveForeground;
 
   return (
     <Modal
@@ -310,7 +311,8 @@ export function AddRecordModal({
                   style={[
                     styles.typeBtnText,
                     {
-                      color: type === 'borrowed' ? c.destructiveForeground : c.text2,
+                      color:
+                        type === 'borrowed' ? c.destructiveForeground : c.text2,
                       fontWeight: '700',
                     },
                   ]}

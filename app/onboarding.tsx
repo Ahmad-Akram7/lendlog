@@ -330,7 +330,11 @@ export default function OnboardingScreen() {
                 >
                   Get Started
                 </Text>
-                <Feather name="arrow-right" size={20} color={c.primaryForeground} />
+                <Feather
+                  name="arrow-right"
+                  size={20}
+                  color={c.primaryForeground}
+                />
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -437,7 +441,11 @@ export default function OnboardingScreen() {
                 >
                   Continue
                 </Text>
-                <Feather name="arrow-right" size={20} color={c.primaryForeground} />
+                <Feather
+                  name="arrow-right"
+                  size={20}
+                  color={c.primaryForeground}
+                />
               </TouchableOpacity>
               <TouchableOpacity style={styles.textButton} onPress={nextStep}>
                 <Text
@@ -878,7 +886,11 @@ export default function OnboardingScreen() {
                 >
                   Continue
                 </Text>
-                <Feather name="arrow-right" size={20} color={c.primaryForeground} />
+                <Feather
+                  name="arrow-right"
+                  size={20}
+                  color={c.primaryForeground}
+                />
               </TouchableOpacity>
             </View>
           </View>
@@ -1032,7 +1044,11 @@ export default function OnboardingScreen() {
                 >
                   Review & Finish
                 </Text>
-                <Feather name="arrow-right" size={20} color={c.primaryForeground} />
+                <Feather
+                  name="arrow-right"
+                  size={20}
+                  color={c.primaryForeground}
+                />
               </TouchableOpacity>
             </View>
           </View>
@@ -1197,7 +1213,11 @@ export default function OnboardingScreen() {
                 >
                   Start Using LendLog
                 </Text>
-                <Feather name="arrow-right" size={20} color={c.primaryForeground} />
+                <Feather
+                  name="arrow-right"
+                  size={20}
+                  color={c.primaryForeground}
+                />
               </TouchableOpacity>
             </View>
           </View>

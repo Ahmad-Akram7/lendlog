@@ -424,7 +424,11 @@ export default function HomeScreen() {
               style={[styles.fabMenuBtn, { backgroundColor: c.danger }]}
               onPress={() => openAdd('borrowed')}
             >
-              <Feather name="arrow-down-left" size={18} color={c.destructiveForeground} />
+              <Feather
+                name="arrow-down-left"
+                size={18}
+                color={c.destructiveForeground}
+              />
               <Text
                 style={[
                   styles.fabMenuText,
