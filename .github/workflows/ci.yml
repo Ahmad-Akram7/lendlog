@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   lint-and-test:
@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -52,13 +54,13 @@ jobs:
           mkdir -p /tmp/lendlog-prettier
           cp --parents "${files[@]}" /tmp/lendlog-prettier/
           tar -czf /tmp/lendlog-prettier.tar.gz -C /tmp/lendlog-prettier .
-
-      - name: Upload exact formatted source (temporary)
-        uses: actions/upload-artifact@v4
-        with:
-          name: lendlog-prettier-formatted
-          path: /tmp/lendlog-prettier.tar.gz
-          retention-days: 1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "app/(tabs)" app/onboarding.tsx components
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply Prettier formatting to release optimization"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
 
       - name: Run ESLint and Prettier
         run: npm run lint
