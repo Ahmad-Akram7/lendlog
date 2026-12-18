@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   lint-and-test:
@@ -44,6 +44,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/lendlog-prettier"
           cp --parents "${files[@]}" "$RUNNER_TEMP/lendlog-prettier"
           tar -czf "$RUNNER_TEMP/lendlog-prettier.tar.gz" -C "$RUNNER_TEMP/lendlog-prettier" .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "app/(tabs)/index.tsx" "app/(tabs)/records.tsx" app/onboarding.tsx components/AddRecordModal.tsx components/CustomTabBar.tsx
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply Prettier formatting to LendLog 1.1.1"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Upload normalized source for repository update (temporary)
         if: github.ref_name == 'release/1.1.1-publish-ready'
