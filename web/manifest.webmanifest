@@ -1,0 +1,1 @@
+{"name":"LendLog","short_name":"LendLog","description":"Offline-first personal lending tracker","start_url":"./","scope":"./","display":"standalone","background_color":"#0b100d","theme_color":"#101511","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
